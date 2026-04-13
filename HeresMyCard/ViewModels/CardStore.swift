@@ -6,32 +6,37 @@ import SwiftUI
 
 @Observable
 final class CardStore {
-    var cards: [BusinessCard] = []
-    var isLoading: Bool = false
+
+    // MARK: - State
+    var cards:         [BusinessCard]  = []
+    var receivedCards: [ReceivedCard]  = []
+    var versions:      [UUID: [CardVersion]] = [:]   // card.id → history
+    var isLoading:     Bool = false
+
     var iCloudSyncEnabled: Bool {
         get { UserDefaults.standard.bool(forKey: "iCloudSyncEnabled") }
         set { UserDefaults.standard.set(newValue, forKey: "iCloudSyncEnabled") }
     }
 
-    private let sync = CloudSyncService.shared
+    var unreadReceivedCount: Int { receivedCards.filter(\.isNew).count }
 
-    // MARK: - File URL (App Group → Documents fallback)
-    //
-    // Uses a shared App Group container so the Widget extension can read cards.json.
-    // Falls back to Documents if App Group isn't configured (e.g. Simulator without entitlements).
+    // MARK: - Paths
 
     static let appGroupID = "group.com.heresmycard.shared"
 
-    static let fileURL: URL = {
-        if let container = FileManager.default.containerURL(
+    private static func containerURL() -> URL {
+        FileManager.default.containerURL(
             forSecurityApplicationGroupIdentifier: appGroupID
-        ) {
-            return container.appendingPathComponent("cards.json")
-        }
-        // Fallback
-        let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-        return docs.appendingPathComponent("cards.json")
-    }()
+        ) ?? FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+    }
+
+    static var fileURL:         URL { containerURL().appendingPathComponent("cards.json") }
+    static var receivedFileURL: URL { containerURL().appendingPathComponent("received.json") }
+    static var versionsFileURL: URL { containerURL().appendingPathComponent("versions.json") }
+
+    // MARK: - Init
+
+    private let sync = CloudSyncService.shared
 
     init() {
         load()
@@ -41,34 +46,37 @@ final class CardStore {
     // MARK: - CRUD
 
     func add(_ card: BusinessCard) {
-        var c = card
-        c.updatedAt = Date()
+        var c = card; c.updatedAt = Date()
         cards.append(c)
         save()
     }
 
     func update(_ card: BusinessCard) {
         guard let idx = cards.firstIndex(where: { $0.id == card.id }) else { return }
-        var c = card
-        c.updatedAt = Date()
+        // Snapshot old version before overwriting
+        snapshotVersion(cards[idx])
+        var c = card; c.updatedAt = Date()
         cards[idx] = c
         save()
     }
 
     func delete(_ card: BusinessCard) {
         cards.removeAll { $0.id == card.id }
+        versions.removeValue(forKey: card.id)
         save()
     }
 
     func delete(at offsets: IndexSet) {
+        let ids = offsets.map { cards[$0].id }
         cards.remove(atOffsets: offsets)
+        ids.forEach { versions.removeValue(forKey: $0) }
         save()
     }
 
     func duplicate(_ card: BusinessCard) {
         var copy = card
-        copy.id = UUID()
-        copy.name = card.name.isEmpty ? "Copy" : "\(card.name) (Copy)"
+        copy.id        = UUID()
+        copy.name      = card.name.isEmpty ? "Copy" : "\(card.name) (Copy)"
         copy.createdAt = Date()
         copy.updatedAt = Date()
         cards.append(copy)
@@ -80,17 +88,66 @@ final class CardStore {
         save()
     }
 
-    // MARK: - iCloud
+    // MARK: - Received Cards
 
-    /// Manually trigger an iCloud sync pull
-    func syncFromCloud() {
-        guard iCloudSyncEnabled else { return }
-        if let remote = sync.pull(localCards: cards) {
-            mergeFromCloud(remote)
-        }
+    func addReceived(_ card: BusinessCard, source: ReceivedCard.ReceiveSource) {
+        let received = ReceivedCard(card: card, source: source, isNew: true)
+        receivedCards.insert(received, at: 0)
+        saveReceived()
     }
 
-    /// Force push current cards to iCloud
+    func markAllReceivedRead() {
+        for i in receivedCards.indices { receivedCards[i].isNew = false }
+        saveReceived()
+    }
+
+    func importReceived(_ received: ReceivedCard) {
+        add(received.card)
+    }
+
+    func deleteReceived(_ received: ReceivedCard) {
+        receivedCards.removeAll { $0.id == received.id }
+        saveReceived()
+    }
+
+    func deleteReceived(at offsets: IndexSet) {
+        receivedCards.remove(atOffsets: offsets)
+        saveReceived()
+    }
+
+    // MARK: - Versioning
+
+    private let maxVersionsPerCard = 10
+
+    func snapshotVersion(_ card: BusinessCard, label: String = "") {
+        let version = CardVersion(cardId: card.id, snapshot: card, label: label)
+        var history = versions[card.id] ?? []
+        history.insert(version, at: 0)
+        if history.count > maxVersionsPerCard { history = Array(history.prefix(maxVersionsPerCard)) }
+        versions[card.id] = history
+        saveVersions()
+    }
+
+    func restoreVersion(_ version: CardVersion) {
+        update(version.snapshot)
+    }
+
+    func versionsFor(_ card: BusinessCard) -> [CardVersion] {
+        versions[card.id] ?? []
+    }
+
+    func deleteVersion(_ version: CardVersion) {
+        versions[version.cardId]?.removeAll { $0.id == version.id }
+        saveVersions()
+    }
+
+    // MARK: - iCloud
+
+    func syncFromCloud() {
+        guard iCloudSyncEnabled else { return }
+        if let remote = sync.pull(localCards: cards) { mergeFromCloud(remote) }
+    }
+
     func pushToCloud() {
         guard iCloudSyncEnabled else { return }
         sync.push(cards: cards)
@@ -98,54 +155,29 @@ final class CardStore {
 
     private func setupCloudObserver() {
         NotificationCenter.default.addObserver(
-            forName: .cloudSyncDidReceiveChanges,
-            object: nil,
-            queue: .main
-        ) { [weak self] _ in
-            self?.syncFromCloud()
-        }
+            forName: .cloudSyncDidReceiveChanges, object: nil, queue: .main
+        ) { [weak self] _ in self?.syncFromCloud() }
     }
 
-    /// Merge remote cards with local: remote wins for metadata, local wins for logos.
     private func mergeFromCloud(_ remote: [BusinessCard]) {
-        var merged = remote
-
-        // Re-attach logos from local versions
         let localLogoMap = Dictionary(uniqueKeysWithValues:
             cards.compactMap { c in c.logoData.map { (c.id, $0) } }
         )
-        for i in merged.indices {
-            merged[i].logoData = localLogoMap[merged[i].id]
-        }
+        var merged = remote
+        for i in merged.indices { merged[i].logoData = localLogoMap[merged[i].id] }
 
-        // Only update if actually different (avoid unnecessary redraws)
         let remoteIDs  = Set(merged.map(\.id))
-        let localIDs   = Set(cards.map(\.id))
         let timestamps = Dictionary(uniqueKeysWithValues: cards.map { ($0.id, $0.updatedAt) })
-
         var final = cards
 
-        // Add new remote cards
-        for card in merged where !localIDs.contains(card.id) {
-            final.append(card)
-        }
-
-        // Update existing cards if remote is newer
+        for card in merged where !Set(cards.map(\.id)).contains(card.id) { final.append(card) }
         for i in final.indices {
-            guard let remote = merged.first(where: { $0.id == final[i].id }),
-                  let localTs = timestamps[final[i].id],
-                  remote.updatedAt > localTs else { continue }
-            var updated = remote
-            updated.logoData = final[i].logoData // keep local logo
+            guard let rem = merged.first(where: { $0.id == final[i].id }),
+                  let ts = timestamps[final[i].id], rem.updatedAt > ts else { continue }
+            var updated = rem; updated.logoData = final[i].logoData
             final[i] = updated
         }
-
-        // Remove cards deleted remotely (not in remote set)
-        // Only if remote has more than 0 cards (avoid wiping on first sync)
-        if !merged.isEmpty {
-            final = final.filter { remoteIDs.contains($0.id) }
-        }
-
+        if !merged.isEmpty { final = final.filter { remoteIDs.contains($0.id) } }
         cards = final.sorted { $0.createdAt < $1.createdAt }
         saveLocally()
     }
@@ -154,40 +186,55 @@ final class CardStore {
 
     private func save() {
         saveLocally()
-        if iCloudSyncEnabled {
-            sync.push(cards: cards)
-        }
+        saveVersions()
+        if iCloudSyncEnabled { sync.push(cards: cards) }
     }
 
     private func saveLocally() {
-        do {
-            let data = try JSONEncoder().encode(cards)
-            try data.write(to: Self.fileURL, options: .atomic)
-        } catch {
-            print("[CardStore] Save error: \(error)")
-        }
+        write(cards, to: Self.fileURL)
+    }
+
+    private func saveReceived() {
+        write(receivedCards, to: Self.receivedFileURL)
+    }
+
+    private func saveVersions() {
+        // Flatten to array for Codable
+        let flat: [CardVersion] = versions.values.flatMap { $0 }
+        write(flat, to: Self.versionsFileURL)
+    }
+
+    private func write<T: Encodable>(_ value: T, to url: URL) {
+        guard let data = try? JSONEncoder().encode(value) else { return }
+        try? data.write(to: url, options: .atomic)
+    }
+
+    private func read<T: Decodable>(_ type: T.Type, from url: URL) -> T? {
+        guard FileManager.default.fileExists(atPath: url.path),
+              let data = try? Data(contentsOf: url) else { return nil }
+        return try? JSONDecoder().decode(type, from: data)
     }
 
     private func load() {
-        // Try iCloud first if enabled
-        if iCloudSyncEnabled,
-           let remote = sync.pull(localCards: []) {
+        // My cards
+        if iCloudSyncEnabled, let remote = sync.pull(localCards: []) {
             cards = remote
             saveLocally()
-            return
+        } else {
+            cards = read([BusinessCard].self, from: Self.fileURL) ?? {
+                let sample = [BusinessCard.sample]
+                write(sample, to: Self.fileURL)
+                return sample
+            }()
         }
 
-        guard FileManager.default.fileExists(atPath: Self.fileURL.path) else {
-            cards = [BusinessCard.sample]
-            save()
-            return
-        }
-        do {
-            let data = try Data(contentsOf: Self.fileURL)
-            cards = try JSONDecoder().decode([BusinessCard].self, from: data)
-        } catch {
-            print("[CardStore] Load error: \(error)")
-            cards = [BusinessCard.sample]
-        }
+        // Received cards
+        receivedCards = read([ReceivedCard].self, from: Self.receivedFileURL) ?? []
+
+        // Versions
+        let flat = read([CardVersion].self, from: Self.versionsFileURL) ?? []
+        var dict: [UUID: [CardVersion]] = [:]
+        for v in flat { dict[v.cardId, default: []].append(v) }
+        versions = dict
     }
 }

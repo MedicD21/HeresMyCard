@@ -15,6 +15,9 @@ struct CardDetailView: View {
     @State private var showShareSheet  = false
     @State private var showDeleteAlert = false
     @State private var showContacts    = false
+    @State private var showNearby      = false
+    @State private var showExport      = false
+    @State private var showHistory     = false
 
     var body: some View {
         NavigationStack {
@@ -72,6 +75,15 @@ struct CardDetailView: View {
             .sheet(isPresented: $showContacts) {
                 ContactsImportView()
             }
+            .sheet(isPresented: $showNearby) {
+                NearbyShareView(card: card)
+            }
+            .sheet(isPresented: $showExport) {
+                ExportOptionsSheet(card: card)
+            }
+            .sheet(isPresented: $showHistory) {
+                CardHistoryView(card: card)
+            }
             .alert("Delete Card", isPresented: $showDeleteAlert) {
                 Button("Delete", role: .destructive) {
                     store.delete(card)
@@ -92,10 +104,12 @@ struct CardDetailView: View {
                       GridItem(.flexible()), GridItem(.flexible())],
             spacing: AppTheme.Spacing.sm
         ) {
-            shareAction("NFC",    icon: "wave.3.forward.circle.fill",  color: Color(hex: "#00C7BE")!) { showNFC    = true }
-            shareAction("QR Code",icon: "qrcode",                      color: Color(hex: "#6C47FF")!) { showQR     = true }
-            shareAction("Wallet", icon: "wallet.pass.fill",            color: Color(hex: "#FF9500")!) { showWallet = true }
-            shareAction("Share",  icon: "square.and.arrow.up.fill",    color: Color(hex: "#007AFF")!) { showShareSheet = true }
+            shareAction("NFC",    icon: "wave.3.forward.circle.fill",      color: Color(hex: "#00C7BE")!) { showNFC     = true }
+            shareAction("QR Code",icon: "qrcode",                          color: Color(hex: "#6C47FF")!) { showQR      = true }
+            shareAction("Nearby", icon: "antenna.radiowaves.left.and.right",color: Color(hex: "#FF9500")!) { showNearby  = true }
+            shareAction("Wallet", icon: "wallet.pass.fill",                color: Color(hex: "#C9A84C")!) { showWallet  = true }
+            shareAction("Export", icon: "arrow.up.doc.fill",               color: Color(hex: "#FF3B30")!) { showExport  = true }
+            shareAction("Share",  icon: "square.and.arrow.up.fill",        color: Color(hex: "#007AFF")!) { showShareSheet = true }
         }
     }
 
@@ -260,6 +274,9 @@ struct CardDetailView: View {
                 }
                 Button { store.duplicate(card) } label: {
                     Label("Duplicate", systemImage: "doc.on.doc")
+                }
+                Button { showHistory = true } label: {
+                    Label("Version History", systemImage: "clock.arrow.circlepath")
                 }
                 Divider()
                 Button(role: .destructive) {

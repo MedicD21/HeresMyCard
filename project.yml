@@ -1,6 +1,6 @@
 # HeresMyCard – XcodeGen project definition
 # Install XcodeGen: brew install xcodegen
-# Generate project: xcodegen generate
+# Generate project:  xcodegen generate
 
 name: HeresMyCard
 options:
@@ -19,17 +19,17 @@ settings:
     IPHONEOS_DEPLOYMENT_TARGET: "17.0"
     TARGETED_DEVICE_FAMILY: "1"
     ENABLE_PREVIEWS: YES
+    DEVELOPMENT_TEAM: ""   # ← Set your Team ID in all targets below
 
-# ─────────────────────────────────────────────
-# SHARED SOURCES
-# Files compiled into both the app and widget
-# ─────────────────────────────────────────────
+# ─────────────────────────────────────────────────────────────
+# SHARED SOURCE LISTS
+# ─────────────────────────────────────────────────────────────
 
 targets:
 
-  # ──────────────────────────────────────────
-  # Main App
-  # ──────────────────────────────────────────
+  # ────────────────────────────────────────────
+  # Main iOS App
+  # ────────────────────────────────────────────
   HeresMyCard:
     type: application
     platform: iOS
@@ -47,7 +47,7 @@ targets:
         SWIFT_VERSION: "5.9"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
-        DEVELOPMENT_TEAM: ""   # ← Set your Team ID
+        DEVELOPMENT_TEAM: ""
       configs:
         Debug:
           DEBUG_INFORMATION_FORMAT: dwarf
@@ -65,31 +65,44 @@ targets:
         CFBundleDisplayName: HeresMyCard
         CFBundleShortVersionString: "1.0"
         CFBundleVersion: "1"
+        # Privacy usage descriptions
         NFCReaderUsageDescription: "HeresMyCard uses NFC to write your business card to physical NFC tags and read cards from others."
         NSPhotoLibraryUsageDescription: "Choose a photo to use as your card logo."
         NSPhotoLibraryAddUsageDescription: "Save your QR code image to Photos."
-        NSCameraUsageDescription: "Scan QR codes from other business cards."
+        NSCameraUsageDescription: "Scan QR codes and business cards using your camera."
         NSContactsUsageDescription: "Import contacts received via NFC or QR into your address book."
+        NSLocalNetworkUsageDescription: "Nearby Share uses your local network to find and exchange cards with people nearby."
+        NSBluetoothAlwaysUsageDescription: "Nearby Share uses Bluetooth to discover and connect to nearby devices."
+        NSMicrophoneUsageDescription: "Required by MultipeerConnectivity for peer discovery."
+        # App Clip experience
+        NSAppClip:
+          NSAppClipRequestEphemeralUserNotification: false
+          NSAppClipRequestLocationConfirmation: false
+        # Deep link URL scheme
+        CFBundleURLTypes:
+          - CFBundleURLName: com.heresmycard.app
+            CFBundleURLSchemes:
+              - heresmycard
+        # Live Activities
+        NSSupportsLiveActivities: true
+        NSSupportsLiveActivitiesFrequentUpdates: false
     scheme:
       testTargets:
         - HeresMyCardTests
       gatherCoverageData: true
 
-  # ──────────────────────────────────────────
+  # ────────────────────────────────────────────
   # Widget Extension
-  # ──────────────────────────────────────────
+  # ────────────────────────────────────────────
   HeresMyCardWidget:
     type: app-extension
     platform: iOS
     deploymentTarget: "17.0"
     sources:
-      # Widget-specific files
       - path: HeresMyCardWidget
         excludes:
           - "**/.DS_Store"
-          - WidgetModels.swift   # documentation only
-
-      # Shared model & view files (compiled into both targets)
+      # Shared model + view files
       - path: HeresMyCard/Models/BusinessCard.swift
       - path: HeresMyCard/Models/CardTemplate.swift
       - path: HeresMyCard/Models/CustomField.swift
@@ -102,7 +115,6 @@ targets:
       - path: HeresMyCard/Views/Templates/ElegantCardView.swift
       - path: HeresMyCard/Views/Templates/ModernCardView.swift
       - path: HeresMyCard/Views/Shared/AppTheme.swift
-
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.heresmycard.app.widget
@@ -110,7 +122,7 @@ targets:
         INFOPLIST_FILE: HeresMyCardWidget/Info.plist
         CODE_SIGN_ENTITLEMENTS: HeresMyCardWidget/HeresMyCardWidget.entitlements
         SWIFT_VERSION: "5.9"
-        DEVELOPMENT_TEAM: ""   # ← Must match main app Team ID
+        DEVELOPMENT_TEAM: ""
         LD_RUNPATH_SEARCH_PATHS:
           - "$(inherited)"
           - "@executable_path/Frameworks"
@@ -128,9 +140,128 @@ targets:
       - sdk: WidgetKit.framework
       - sdk: SwiftUI.framework
 
-  # ──────────────────────────────────────────
+  # ────────────────────────────────────────────
+  # Live Activity Extension
+  # ────────────────────────────────────────────
+  HeresMyCardActivity:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: HeresMyCardActivity
+        excludes:
+          - "**/.DS_Store"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.heresmycard.app.activity
+        PRODUCT_NAME: HeresMyCardActivity
+        INFOPLIST_FILE: HeresMyCardActivity/Info.plist
+        CODE_SIGN_ENTITLEMENTS: HeresMyCardActivity/HeresMyCardActivity.entitlements
+        SWIFT_VERSION: "5.9"
+        DEVELOPMENT_TEAM: ""
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/Frameworks"
+          - "@executable_path/../../Frameworks"
+      configs:
+        Debug:
+          SWIFT_OPTIMIZATION_LEVEL: "-Onone"
+        Release:
+          SWIFT_OPTIMIZATION_LEVEL: "-O"
+          VALIDATE_PRODUCT: YES
+    dependencies:
+      - sdk: ActivityKit.framework
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
+
+  # ────────────────────────────────────────────
+  # Apple Watch App
+  # ────────────────────────────────────────────
+  HeresMyCardWatch:
+    type: application
+    platform: watchOS
+    deploymentTarget: "10.0"
+    sources:
+      - path: HeresMyCardWatch
+        excludes:
+          - "**/.DS_Store"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.heresmycard.app.watchkitapp
+        PRODUCT_NAME: HeresMyCardWatch
+        INFOPLIST_FILE: HeresMyCardWatch/Info.plist
+        CODE_SIGN_ENTITLEMENTS: HeresMyCardWatch/HeresMyCardWatch.entitlements
+        SWIFT_VERSION: "5.9"
+        DEVELOPMENT_TEAM: ""
+        TARGETED_DEVICE_FAMILY: "4"
+        WATCHOS_DEPLOYMENT_TARGET: "10.0"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: YES
+      configs:
+        Debug:
+          SWIFT_OPTIMIZATION_LEVEL: "-Onone"
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG
+        Release:
+          SWIFT_OPTIMIZATION_LEVEL: "-O"
+          VALIDATE_PRODUCT: YES
+    info:
+      path: HeresMyCardWatch/Info.plist
+      properties:
+        CFBundleDisplayName: HeresMyCard
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        WKApplication: true
+    dependencies:
+      - sdk: WatchKit.framework
+      - sdk: SwiftUI.framework
+
+  # ────────────────────────────────────────────
+  # App Clip
+  # ────────────────────────────────────────────
+  HeresMyCardClip:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: HeresMyCardClip
+        excludes:
+          - "**/.DS_Store"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.heresmycard.app.clip
+        PRODUCT_NAME: HeresMyCardClip
+        INFOPLIST_FILE: HeresMyCardClip/Info.plist
+        CODE_SIGN_ENTITLEMENTS: HeresMyCardClip/HeresMyCardClip.entitlements
+        SWIFT_VERSION: "5.9"
+        DEVELOPMENT_TEAM: ""
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      configs:
+        Debug:
+          SWIFT_OPTIMIZATION_LEVEL: "-Onone"
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG
+        Release:
+          SWIFT_OPTIMIZATION_LEVEL: "-O"
+          VALIDATE_PRODUCT: YES
+    info:
+      path: HeresMyCardClip/Info.plist
+      properties:
+        CFBundleDisplayName: HeresMyCard
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        NSContactsUsageDescription: "Save the received contact to your address book."
+        CFBundleURLTypes:
+          - CFBundleURLName: com.heresmycard.app.clip
+            CFBundleURLSchemes:
+              - heresmycard
+    entitlements:
+      path: HeresMyCardClip/HeresMyCardClip.entitlements
+    dependencies:
+      - sdk: Contacts.framework
+      - sdk: ContactsUI.framework
+
+  # ────────────────────────────────────────────
   # Unit Tests
-  # ──────────────────────────────────────────
+  # ────────────────────────────────────────────
   HeresMyCardTests:
     type: bundle.unit-test
     platform: iOS
@@ -144,17 +275,33 @@ targets:
     dependencies:
       - target: HeresMyCard
 
+# ────────────────────────────────────────────
+# Schemes
+# ────────────────────────────────────────────
 schemes:
   HeresMyCard:
     build:
       targets:
-        HeresMyCard: all
-        HeresMyCardWidget: all
+        HeresMyCard:         all
+        HeresMyCardWidget:   all
+        HeresMyCardActivity: all
+        HeresMyCardClip:     all
     run:
       config: Debug
     profile:
       config: Release
     analyze:
       config: Debug
+    archive:
+      config: Release
+
+  HeresMyCardWatch:
+    build:
+      targets:
+        HeresMyCardWatch: all
+    run:
+      config: Debug
+    profile:
+      config: Release
     archive:
       config: Release

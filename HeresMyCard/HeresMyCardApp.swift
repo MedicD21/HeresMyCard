@@ -4,10 +4,9 @@ import AppIntents
 @main
 struct HeresMyCardApp: App {
     @State private var cardStore = CardStore()
+    @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
 
     init() {
-        // Register App Shortcuts so they appear in Shortcuts.app
-        // and can be assigned to the Action Button on iPhone 15 Pro+
         HeresMyCardShortcuts.updateAppShortcutParameters()
     }
 
@@ -15,6 +14,10 @@ struct HeresMyCardApp: App {
         WindowGroup {
             ContentView()
                 .environment(cardStore)
+                .fullScreenCover(isPresented: .constant(!hasCompletedOnboarding)) {
+                    OnboardingView()
+                        .environment(cardStore)
+                }
         }
     }
 }

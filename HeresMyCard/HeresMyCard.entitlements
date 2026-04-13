@@ -35,5 +35,12 @@
 	<array>
 		<string>CloudDocuments</string>
 	</array>
+
+	<!-- Associated Domains: enables App Clip and universal links -->
+	<key>com.apple.developer.associated-domains</key>
+	<array>
+		<string>appclip:com.heresmycard.app</string>
+		<string>applinks:heresmycard.app</string>
+	</array>
 </dict>
 </plist>

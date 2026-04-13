@@ -10,27 +10,26 @@ struct ContentView: View {
     @State private var showDeepLinkQR = false
 
     enum Tab: Hashable {
-        case cards, shortcuts, settings
+        case cards, inbox, shortcuts, settings
     }
 
     var body: some View {
         TabView(selection: $selectedTab) {
             HomeView()
-                .tabItem {
-                    Label("Cards", systemImage: "rectangle.stack.fill")
-                }
+                .tabItem { Label("Cards", systemImage: "rectangle.stack.fill") }
                 .tag(Tab.cards)
 
+            ReceivedCardsView()
+                .tabItem { Label("Inbox", systemImage: "tray.fill") }
+                .tag(Tab.inbox)
+                .badge(store.unreadReceivedCount > 0 ? store.unreadReceivedCount : 0)
+
             ShortcutsGuideView()
-                .tabItem {
-                    Label("Shortcuts", systemImage: "bolt.fill")
-                }
+                .tabItem { Label("Shortcuts", systemImage: "bolt.fill") }
                 .tag(Tab.shortcuts)
 
             SettingsView()
-                .tabItem {
-                    Label("Settings", systemImage: "gearshape.fill")
-                }
+                .tabItem { Label("Settings", systemImage: "gearshape.fill") }
                 .tag(Tab.settings)
         }
         .tint(Color.accentColor)
