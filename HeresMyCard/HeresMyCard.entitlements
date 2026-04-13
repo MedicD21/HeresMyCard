@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- NFC: Required to read and write NDEF tags -->
+	<key>com.apple.developer.nfc.readersession.formats</key>
+	<array>
+		<string>NDEF</string>
+		<string>TAG</string>
+	</array>
+
+	<!-- PassKit: Required for Wallet pass creation -->
+	<!-- Replace XXXXXXXXXX with your Apple Developer Team ID -->
+	<key>com.apple.developer.pass-type-identifiers</key>
+	<array>
+		<string>pass.com.heresmycard.contactcard</string>
+	</array>
+
+	<!-- App Groups: Optional, for sharing data with widgets/extensions -->
+	<!-- <key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.com.heresmycard.shared</string>
+	</array> -->
+</dict>
+</plist>
