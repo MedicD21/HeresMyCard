@@ -6,6 +6,8 @@ import SwiftUI
 struct ContentView: View {
     @Environment(CardStore.self) private var store
     @State private var selectedTab: Tab = .cards
+    @State private var deepLinkCard: BusinessCard?
+    @State private var showDeepLinkQR = false
 
     enum Tab: Hashable {
         case cards, shortcuts, settings
@@ -32,6 +34,45 @@ struct ContentView: View {
                 .tag(Tab.settings)
         }
         .tint(Color.accentColor)
+        // Widget deep-link handling
+        .onOpenURL { url in
+            handleDeepLink(url)
+        }
+        .sheet(isPresented: $showDeepLinkQR) {
+            if let card = deepLinkCard ?? store.cards.first {
+                QRCodeView(card: card)
+            }
+        }
+        .sheet(item: $deepLinkCard) { card in
+            CardDetailView(card: card)
+        }
+    }
+
+    // MARK: - Deep Link Handler
+    // heresmycard://qr        → show primary card QR
+    // heresmycard://card/<id> → show specific card detail
+
+    private func handleDeepLink(_ url: URL) {
+        guard url.scheme == "heresmycard" else { return }
+        selectedTab = .cards
+
+        switch url.host {
+        case "qr":
+            deepLinkCard = store.cards.first
+            showDeepLinkQR = true
+
+        case "card":
+            if let idString = url.pathComponents.last,
+               let uuid = UUID(uuidString: idString),
+               let card = store.cards.first(where: { $0.id == uuid }) {
+                deepLinkCard = card
+            } else {
+                deepLinkCard = store.cards.first
+            }
+
+        default:
+            break
+        }
     }
 }
 
@@ -207,13 +248,17 @@ struct ShortcutsGuideView: View {
 // MARK: - SettingsView
 
 struct SettingsView: View {
-    @AppStorage("defaultTemplate")    private var defaultTemplate: String = CardTemplate.classic.rawValue
-    @AppStorage("hapticFeedback")     private var hapticFeedback: Bool = true
-    @AppStorage("autoSaveQR")         private var autoSaveQR: Bool = false
+    @Environment(CardStore.self) private var store
+    @AppStorage("defaultTemplate") private var defaultTemplate: String = CardTemplate.classic.rawValue
+    @AppStorage("hapticFeedback")  private var hapticFeedback: Bool = true
+    @AppStorage("autoSaveQR")      private var autoSaveQR: Bool = false
+
+    private let sync = CloudSyncService.shared
 
     var body: some View {
         NavigationStack {
             List {
+                // MARK: Defaults
                 Section("Defaults") {
                     Picker("Default Template", selection: $defaultTemplate) {
                         ForEach(CardTemplate.allCases) { t in
@@ -222,11 +267,54 @@ struct SettingsView: View {
                     }
                 }
 
+                // MARK: iCloud Sync
+                Section {
+                    @Bindable var s = store
+                    Toggle(isOn: $s.iCloudSyncEnabled) {
+                        Label("iCloud Sync", systemImage: "icloud")
+                    }
+                    .onChange(of: store.iCloudSyncEnabled) { _, enabled in
+                        if enabled { store.pushToCloud() }
+                    }
+                    .disabled(!sync.isAvailable)
+
+                    if !sync.isAvailable {
+                        Label("Sign in to iCloud in Settings to enable sync.", systemImage: "info.circle")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+
+                    if store.iCloudSyncEnabled {
+                        Button {
+                            store.syncFromCloud()
+                            sync.forceSync()
+                        } label: {
+                            HStack {
+                                Label("Sync Now", systemImage: "arrow.triangle.2.circlepath.icloud")
+                                Spacer()
+                                if sync.isSyncing {
+                                    ProgressView()
+                                } else if let date = sync.lastSyncDate {
+                                    Text(date.formatted(.relative(presentation: .named)))
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
+                        }
+                    }
+                } header: {
+                    Text("Sync")
+                } footer: {
+                    Text("Card metadata syncs across devices via iCloud. Logos are stored locally only.")
+                }
+
+                // MARK: Behavior
                 Section("Behavior") {
                     Toggle("Haptic Feedback", isOn: $hapticFeedback)
                     Toggle("Auto-Save QR to Photos", isOn: $autoSaveQR)
                 }
 
+                // MARK: About
                 Section("About") {
                     LabeledContent("Version", value: "1.0.0")
                     LabeledContent("Build", value: "1")
@@ -234,16 +322,22 @@ struct SettingsView: View {
                     Link("Support", destination: URL(string: "mailto:support@heresmycard.app")!)
                 }
 
+                // MARK: Data
                 Section("Data") {
-                    Button(role: .destructive) {
-                        // Export handled separately
-                    } label: {
+                    ShareLink(
+                        item: exportAllCards(),
+                        preview: SharePreview("All Cards", icon: Image(systemName: "rectangle.stack"))
+                    ) {
                         Label("Export All Cards", systemImage: "square.and.arrow.up")
                     }
                 }
             }
             .navigationTitle("Settings")
         }
+    }
+
+    private func exportAllCards() -> String {
+        store.cards.map(\.vCardString).joined(separator: "\n\n")
     }
 }
 

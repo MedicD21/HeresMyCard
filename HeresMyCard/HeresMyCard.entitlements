@@ -16,10 +16,24 @@
 		<string>pass.com.heresmycard.contactcard</string>
 	</array>
 
-	<!-- App Groups: Optional, for sharing data with widgets/extensions -->
-	<!-- <key>com.apple.security.application-groups</key>
+	<!-- App Groups: Shared container for Widget + main app -->
+	<key>com.apple.security.application-groups</key>
 	<array>
 		<string>group.com.heresmycard.shared</string>
-	</array> -->
+	</array>
+
+	<!-- iCloud Key-Value Store: for cross-device card sync -->
+	<key>com.apple.developer.ubiquity-kvstore-identifier</key>
+	<string>$(TeamIdentifierPrefix)com.heresmycard.app</string>
+
+	<!-- iCloud Documents (optional, for larger card data) -->
+	<key>com.apple.developer.icloud-container-identifiers</key>
+	<array>
+		<string>iCloud.com.heresmycard.app</string>
+	</array>
+	<key>com.apple.developer.icloud-services</key>
+	<array>
+		<string>CloudDocuments</string>
+	</array>
 </dict>
 </plist>

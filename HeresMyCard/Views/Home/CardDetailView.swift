@@ -14,6 +14,7 @@ struct CardDetailView: View {
     @State private var showWallet      = false
     @State private var showShareSheet  = false
     @State private var showDeleteAlert = false
+    @State private var showContacts    = false
 
     var body: some View {
         NavigationStack {
@@ -28,6 +29,10 @@ struct CardDetailView: View {
 
                     // Share action grid
                     shareActions
+
+                    // Save to Contacts
+                    SaveToContactsButton(card: card)
+                        .padding(.top, -AppTheme.Spacing.sm)
 
                     // Contact details
                     if hasContactInfo {
@@ -63,6 +68,9 @@ struct CardDetailView: View {
             }
             .sheet(isPresented: $showShareSheet) {
                 ShareSheet(items: [card.vCardString])
+            }
+            .sheet(isPresented: $showContacts) {
+                ContactsImportView()
             }
             .alert("Delete Card", isPresented: $showDeleteAlert) {
                 Button("Delete", role: .destructive) {

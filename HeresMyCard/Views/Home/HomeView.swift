@@ -11,6 +11,7 @@ struct HomeView: View {
     @State private var cardToDelete: BusinessCard?
     @State private var searchText = ""
     @State private var isGridView = true
+    @State private var showContactsImport = false
 
     private var filtered: [BusinessCard] {
         guard !searchText.isEmpty else { return store.cards }
@@ -41,6 +42,9 @@ struct HomeView: View {
             }
             .sheet(item: $showingCardDetail) { card in
                 CardDetailView(card: card)
+            }
+            .sheet(isPresented: $showContactsImport) {
+                ContactsImportView()
             }
             .alert("Delete Card", isPresented: $showDeleteAlert, presenting: cardToDelete) { card in
                 Button("Delete", role: .destructive) { store.delete(card) }
@@ -171,8 +175,17 @@ struct HomeView: View {
         }
 
         ToolbarItem(placement: .navigationBarTrailing) {
-            Button {
-                showEditor = true
+            Menu {
+                Button {
+                    showEditor = true
+                } label: {
+                    Label("New Card", systemImage: "rectangle.badge.plus")
+                }
+                Button {
+                    showContactsImport = true
+                } label: {
+                    Label("Import from Contacts", systemImage: "person.crop.circle.badge.plus")
+                }
             } label: {
                 Image(systemName: "plus.circle.fill")
                     .font(.system(size: 22))

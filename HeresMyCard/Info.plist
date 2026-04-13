@@ -63,5 +63,18 @@
 		<string>NDEF</string>
 		<string>TAG</string>
 	</array>
+
+	<!-- URL Scheme: heresmycard:// for widget deep links and Shortcuts -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.heresmycard.app</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>heresmycard</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>
