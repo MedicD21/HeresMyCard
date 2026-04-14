@@ -9,7 +9,6 @@ import CoreLocation
 
 struct OnboardingView: View {
     @Environment(CardStore.self) private var store
-    @Environment(\.dismiss) private var dismiss
 
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
     @State private var page: Int = 0
@@ -329,7 +328,6 @@ struct OnboardingView: View {
 
     private func finish() {
         hasCompletedOnboarding = true
-        dismiss()
     }
 
     // MARK: - Permission Requests
