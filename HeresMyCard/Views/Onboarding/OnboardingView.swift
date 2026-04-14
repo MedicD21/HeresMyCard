@@ -73,7 +73,7 @@ struct OnboardingView: View {
             .padding(.bottom, 48)
         }
         .ignoresSafeArea(edges: .top)
-        .sheet(isPresented: $showCardCreator, onDismiss: finish) {
+        .fullScreenCover(isPresented: $showCardCreator, onDismiss: finish) {
             CardEditorView(viewModel: CardEditorViewModel())
         }
     }
@@ -85,7 +85,7 @@ struct OnboardingView: View {
             icon: "rectangle.stack.fill",
             iconColor: Color.accentColor,
             title: "Welcome to\nHeresMyCard",
-            body: "The modern digital business card. Share your contact details instantly via NFC, QR code, Nearby Share, and more.",
+            message: "The modern digital business card. Share your contact details instantly via NFC, QR code, Nearby Share, and more.",
             visual: {
                 AnyView(
                     ZStack {
@@ -128,7 +128,7 @@ struct OnboardingView: View {
             icon: "wave.3.forward.circle.fill",
             iconColor: Color(hex: "#00C7BE") ?? .teal,
             title: "Tap to Share\nwith NFC",
-            body: "Hold your iPhone near another device or an NFC tag to instantly transfer your business card. No app needed on the other end.",
+            message: "Hold your iPhone near another device or an NFC tag to instantly transfer your business card. No app needed on the other end.",
             visual: {
                 AnyView(
                     ZStack {
@@ -152,7 +152,7 @@ struct OnboardingView: View {
             icon: "camera.viewfinder",
             iconColor: Color(hex: "#FF9500") ?? .orange,
             title: "Scan Cards &\nQR Codes",
-            body: "Point your camera at a physical business card to import it instantly, or scan QR codes from other HeresMyCard users.",
+            message: "Point your camera at a physical business card to import it instantly, or scan QR codes from other HeresMyCard users.",
             visual: {
                 AnyView(
                     ZStack {
@@ -196,7 +196,7 @@ struct OnboardingView: View {
             icon: "person.crop.circle.badge.plus",
             iconColor: Color(hex: "#34C759") ?? .green,
             title: "Save & Import\nContacts",
-            body: "Save received cards directly to your Contacts app, or import existing contacts to create a business card in seconds.",
+            message: "Save received cards directly to your Contacts app, or import existing contacts to create a business card in seconds.",
             visual: {
                 AnyView(
                     VStack(spacing: 12) {
@@ -238,7 +238,7 @@ struct OnboardingView: View {
             icon: "antenna.radiowaves.left.and.right",
             iconColor: Color(hex: "#6C47FF") ?? .purple,
             title: "Share Nearby\nwithout NFC",
-            body: "Use Nearby Share to exchange cards with people around you over Wi-Fi or Bluetooth — even without an NFC tag.",
+            message: "Use Nearby Share to exchange cards with people around you over Wi-Fi or Bluetooth — even without an NFC tag.",
             visual: {
                 AnyView(
                     ZStack {
@@ -269,7 +269,7 @@ struct OnboardingView: View {
             icon: "bolt.fill",
             iconColor: Color(hex: "#FFD60A") ?? .yellow,
             title: "One Tap with\nAction Button",
-            body: "Assign HeresMyCard to your Action Button or Siri for instant one-tap card sharing. Set it up in Settings → Action Button.",
+            message: "Assign HeresMyCard to your Action Button or Siri for instant one-tap card sharing. Set it up in Settings → Action Button.",
             visual: {
                 AnyView(
                     VStack(spacing: 16) {
@@ -375,7 +375,7 @@ struct OnboardingPageContent<Visual: View>: View {
     let icon: String
     let iconColor: Color
     let title: String
-    let body: String
+    let message: String
     @ViewBuilder let visual: () -> Visual
 
     var permissionAction: (() -> Void)?
@@ -405,7 +405,7 @@ struct OnboardingPageContent<Visual: View>: View {
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
 
-                    Text(body)
+                    Text(message)
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)

@@ -29,16 +29,17 @@ final class NFCService: NSObject {
         }
 
         // Build NDEF message with vCard payload
-        guard let vCardData = card.vCardString.data(using: .utf8),
-              let payload = NFCNDEFPayload(
-                format: .media,
-                type: "text/vcard".data(using: .utf8)!,
-                identifier: Data(),
-                payload: vCardData
-              ) else {
+                guard let vCardData = card.vCardString.data(using: .utf8) else {
             result = .failure("Failed to encode card data.")
             return
         }
+
+                let payload = NFCNDEFPayload(
+                        format: .media,
+                        type: "text/vcard".data(using: .utf8)!,
+                        identifier: Data(),
+                        payload: vCardData
+                )
 
         pendingMessage = NFCNDEFMessage(records: [payload])
         result = .idle

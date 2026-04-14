@@ -34,10 +34,10 @@ struct HomeView: View {
             .navigationTitle("HeresMyCard")
             .searchable(text: $searchText, prompt: "Search cards…")
             .toolbar { toolbarContent }
-            .sheet(isPresented: $showEditor) {
+            .fullScreenCover(isPresented: $showEditor) {
                 CardEditorView(viewModel: CardEditorViewModel())
             }
-            .sheet(item: $editingCard) { card in
+            .fullScreenCover(item: $editingCard) { card in
                 CardEditorView(viewModel: CardEditorViewModel(card: card))
             }
             .sheet(item: $showingCardDetail) { card in
@@ -50,7 +50,7 @@ struct HomeView: View {
                 Button("Delete", role: .destructive) { store.delete(card) }
                 Button("Cancel", role: .cancel) {}
             } message: { card in
-                Text(""\(card.displayName)" will be permanently deleted.")
+                Text("\"\(card.displayName)\" will be permanently deleted.")
             }
         }
     }

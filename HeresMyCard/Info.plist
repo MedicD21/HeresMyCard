@@ -15,56 +15,9 @@
 	<key>CFBundleName</key>
 	<string>$(PRODUCT_NAME)</string>
 	<key>CFBundlePackageType</key>
-	<string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
+	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
 	<string>1.0</string>
-	<key>CFBundleVersion</key>
-	<string>1</string>
-	<key>LSRequiresIPhoneOS</key>
-	<true/>
-	<key>UIApplicationSceneManifest</key>
-	<dict>
-		<key>UIApplicationSupportsMultipleScenes</key>
-		<false/>
-	</dict>
-	<key>UILaunchScreen</key>
-	<dict/>
-	<key>UIRequiredDeviceCapabilities</key>
-	<array>
-		<string>armv7</string>
-	</array>
-	<key>UISupportedInterfaceOrientations</key>
-	<array>
-		<string>UIInterfaceOrientationPortrait</string>
-	</array>
-	<key>UISupportedInterfaceOrientations~ipad</key>
-	<array>
-		<string>UIInterfaceOrientationPortrait</string>
-		<string>UIInterfaceOrientationPortraitUpsideDown</string>
-		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
-	</array>
-
-	<!-- Privacy Descriptions -->
-	<key>NFCReaderUsageDescription</key>
-	<string>HeresMyCard uses NFC to write your business card to physical NFC tags and read cards from others.</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Choose a photo to use as your card logo.</string>
-	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>Save your QR code image to Photos.</string>
-	<key>NSCameraUsageDescription</key>
-	<string>Scan QR codes from other business cards.</string>
-	<key>NSContactsUsageDescription</key>
-	<string>Import contacts received via NFC or QR into your address book.</string>
-
-	<!-- NFC Tag Reader Formats -->
-	<key>com.apple.developer.nfc.readersession.formats</key>
-	<array>
-		<string>NDEF</string>
-		<string>TAG</string>
-	</array>
-
-	<!-- URL Scheme: heresmycard:// for widget deep links and Shortcuts -->
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
@@ -76,5 +29,34 @@
 			</array>
 		</dict>
 	</array>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>NFCReaderUsageDescription</key>
+	<string>HeresMyCard uses NFC to write your business card to physical NFC tags and read cards from others.</string>
+	<key>NSAppClip</key>
+	<dict>
+		<key>NSAppClipRequestEphemeralUserNotification</key>
+		<false/>
+		<key>NSAppClipRequestLocationConfirmation</key>
+		<false/>
+	</dict>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Nearby Share uses Bluetooth to discover and connect to nearby devices.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Scan QR codes and business cards using your camera.</string>
+	<key>NSContactsUsageDescription</key>
+	<string>Import contacts received via NFC or QR into your address book.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Nearby Share uses your local network to find and exchange cards with people nearby.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Required by MultipeerConnectivity for peer discovery.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Save your QR code image to Photos.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Choose a photo to use as your card logo.</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
+	<key>NSSupportsLiveActivitiesFrequentUpdates</key>
+	<false/>
 </dict>
 </plist>

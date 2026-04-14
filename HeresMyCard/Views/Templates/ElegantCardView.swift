@@ -112,7 +112,7 @@ struct ElegantCardView: View {
     }
 
     private func elegantContact(_ icon: String, text: String, w: CGFloat) -> some View {
-        VStack(spacing: h * 0.018) {
+        VStack(spacing: w * 0.018) {
             Image(systemName: icon)
                 .font(.system(size: w * 0.03))
                 .foregroundStyle(accent)

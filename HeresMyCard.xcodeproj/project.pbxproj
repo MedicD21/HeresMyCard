@@ -1,0 +1,1314 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00698925593A9799B5D829E1 /* NearbyShareView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BADAEC96DBBEE036F2F52742 /* NearbyShareView.swift */; };
+		01253DEFBB65D3715AD9F04B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7CF473B26F4D26745219247A /* Assets.xcassets */; };
+		01B00DB8E970FF4424B683B8 /* Info 3.plist in Resources */ = {isa = PBXBuildFile; fileRef = 06F6177014D428C4918FEB7B /* Info 3.plist */; };
+		025FB6CFD6DBF27033579483 /* CardActivityWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC922A69B51CD0EBC74F965A /* CardActivityWidget.swift */; };
+		082D4C246DA8B1D4BF52DEFB /* CardEditorViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C4BE13720EB89A05351B5E4 /* CardEditorViewModel.swift */; };
+		08A4B496DD659BC77AB5445C /* ClassicCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46C0342E883DFA0BD31B043B /* ClassicCardView.swift */; };
+		0E749BB48233FDB5FDEDF628 /* CardShareActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD23F36B60AF88666176C6A7 /* CardShareActivity.swift */; };
+		111A57D41C59F62242FA8419 /* ClipCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 441F13D519FCA87D326B218D /* ClipCardView.swift */; };
+		1141354CFA2E1EC14CC6381E /* QRCustomization.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7DDC4C86CE3ED16BA284C1F /* QRCustomization.swift */; };
+		1296C0916A2651C270B16E68 /* CardStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69DD73DA3A09E5ABAD1F02EF /* CardStore.swift */; };
+		189135E70D5CB90CC48D29E1 /* WatchKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 72CC2AF05B18DCEE804BB1AE /* WatchKit.framework */; };
+		1F5A9FA46B6EC3CF72E5E070 /* CardTemplate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B4BEC9A7E0CBB31661B8C24 /* CardTemplate.swift */; };
+		27368709CE0B711F4A9BBE76 /* HeresMyCardWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1987A152674E9AE3BA841BB9 /* HeresMyCardWatchApp.swift */; };
+		2828C1C54CA6C24CA5AA4F6E /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5C00066C7CA9D219CB96BC84 /* SwiftUI.framework */; };
+		28B564862FF830B39DBEB507 /* CardRenderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20AED9F076CB5CE9A96AADAF /* CardRenderView.swift */; };
+		2CB49F915AB676AE51FFE7B9 /* QRCustomizationPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D57C133EDA7A3AC0587B6B68 /* QRCustomizationPanel.swift */; };
+		354B34CE817D1DC8E6406742 /* CardFocusFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A8D7B0CEDFA722F6B73FC87 /* CardFocusFilter.swift */; };
+		3BA73C377B026EC62F399823 /* CardRenderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20AED9F076CB5CE9A96AADAF /* CardRenderView.swift */; };
+		3E76B75F475CA9AF8A907344 /* SiriSuggestionsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37CA20189D22320C6B47D14A /* SiriSuggestionsService.swift */; };
+		4363491C2B5B898B75F01A94 /* ContactsImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54A011F533E6C3BA1F1534FE /* ContactsImportView.swift */; };
+		480E4EFC9AF70E70669A161F /* CardHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98B57ED2FDBFDDFE98219157 /* CardHistoryView.swift */; };
+		49F4C6A7385F40E6715F4FF9 /* ClipRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7D7B8F8192DB0E986BCE358 /* ClipRootView.swift */; };
+		4B0BD500ED53288C739EA4DF /* ContactsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59C58A335BE7F647E0B050F9 /* ContactsService.swift */; };
+		4FA72909179710A1B9E059C9 /* ClipCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7555102C48B267445A9940D /* ClipCard.swift */; };
+		52E40E3CA82B6FE676B2C81B /* NFCShareView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A938F559084374647C43238A /* NFCShareView.swift */; };
+		5A1D84E5E95F38B6FF3BE4D0 /* CardShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 205EB495B329D9E7DA9FDC66 /* CardShortcuts.swift */; };
+		5C1681245FC873584D7A9D5B /* HeresMyCardClipApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E6627412478C923AEEDBAB8 /* HeresMyCardClipApp.swift */; };
+		5F163A654D49DA65A0C9822A /* CustomFieldsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9629BC8C7A599E609C9FE0E5 /* CustomFieldsSection.swift */; };
+		6139311DC1DA3B719A527F22 /* CreativeCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2A707441EA059FB37D47E49 /* CreativeCardView.swift */; };
+		649F7FE97F1DB784727D4695 /* ReceivedCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = D22278BEAA644EA5233FDD53 /* ReceivedCard.swift */; };
+		680630D42ACF08BC851A3AF2 /* CustomField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 775D0E8A01BF48079E357CF8 /* CustomField.swift */; };
+		6A46E3EB96B6207A4EEE9B96 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B29E3F8380F73A5C2E79C1C0 /* OnboardingView.swift */; };
+		6BA15983114295B97113401C /* TechCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D2EFAEC847CF08E693820E0 /* TechCardView.swift */; };
+		6E2F3358CE74AD41C53A55D5 /* ElegantCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D75BBE6290B076DB91294CF7 /* ElegantCardView.swift */; };
+		6EC128533AF4328BF24ECDBB /* DesignSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7A3A7599349256F6E87F86F /* DesignSection.swift */; };
+		7286671C2D453A42D1A67566 /* WalletView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E636EC1389CFFBA9C690FB2A /* WalletView.swift */; };
+		734C989512A9E2D29B1B6C47 /* Contacts.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 612C27CBA33EEDD5DF6AC770 /* Contacts.framework */; };
+		7455AC972AA51918AA68C9D6 /* ExportOptionsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2000FBE77FE1638E4D756379 /* ExportOptionsSheet.swift */; };
+		75AD1DF42267B2B58CCCC967 /* WatchQRView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE2CF002F28B9DB8F7184B75 /* WatchQRView.swift */; };
+		763D4BB9D574B003A9D4E9B7 /* LogoEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FC5DE4A00F47E4B94FB5EF0 /* LogoEditorView.swift */; };
+		76471FF01A4D8C3D00E4EE40 /* WatchComplication.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DFA3ECDB1F5A85579B86D81 /* WatchComplication.swift */; };
+		7B1AF1782E95F98576FE00A8 /* CardTemplate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B4BEC9A7E0CBB31661B8C24 /* CardTemplate.swift */; };
+		7B31C74767B14FAD6671E969 /* CloudSyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35B79817B1201D32276A7D7E /* CloudSyncService.swift */; };
+		7EC11E08C70EFAAB09C480C8 /* HeresMyCardApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7567019F4B3C2BC672B09A38 /* HeresMyCardApp.swift */; };
+		80BF8689AA05E509E9B85D94 /* BasicInfoSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1004D1FCDBB880D5ACF8ED8C /* BasicInfoSection.swift */; };
+		80F1B1E1FA3234F8755F5F72 /* CreativeCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2A707441EA059FB37D47E49 /* CreativeCardView.swift */; };
+		84CEFD759C713CA6CE2809FE /* NFCService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 253ED524EE611ABE4BF6498B /* NFCService.swift */; };
+		887E37099BAC3F92F849743B /* CustomField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 775D0E8A01BF48079E357CF8 /* CustomField.swift */; };
+		894BAE0D6420721C12D3976B /* Info 2.plist in Resources */ = {isa = PBXBuildFile; fileRef = 51B7EA7EE0EB55B2A9253B58 /* Info 2.plist */; };
+		89B1EB69A0E7B28E13E03FB7 /* HeresMyCardWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2730DF5D5CDE6A26FA849B9D /* HeresMyCardWidget.swift */; };
+		89D51335BD8FCAB7E3AFE106 /* WidgetSharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BCF3A7187ED3E7E40B9111E /* WidgetSharedStore.swift */; };
+		907A637929ADC2853F2606D0 /* ReceivedCardsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B0AD9C323E318C33C4C06A2 /* ReceivedCardsView.swift */; };
+		98C116789A418FA6F1E09CB1 /* TemplatePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4785057E89AE806443F1CF67 /* TemplatePickerView.swift */; };
+		9966C838D14D82EE6B5B5ECA /* ActivityKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EE6BC9810A40E3E8C585EC7C /* ActivityKit.framework */; };
+		9B8C163CBF184F216C132B52 /* ContactsUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F8F61BAE4278A10F7CF53A4A /* ContactsUI.framework */; };
+		9F0A927D66C1AFA6014235BF /* WalletService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2815F4DBDAD2026696150EE /* WalletService.swift */; };
+		A94C11DF4C88CDAD558E05C8 /* Info 4.plist in Resources */ = {isa = PBXBuildFile; fileRef = F989274748DAC5BBC1677398 /* Info 4.plist */; };
+		A9B4C4FD72A2F6F0E08BEDAF /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D61C0E8F4A49B7C4EAFEC129 /* WidgetKit.framework */; };
+		B040D8A9540A551A356C9894 /* ElegantCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D75BBE6290B076DB91294CF7 /* ElegantCardView.swift */; };
+		B1E3BACDEEC1F0DF018B0DC6 /* WatchCardStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31450380C6B85CCFB927C460 /* WatchCardStore.swift */; };
+		B384C8C0A167259F7B8DC60F /* BusinessCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5F84BFCAEF76744844940EF /* BusinessCard.swift */; };
+		B50068BC5B2F70D8B6962010 /* BusinessCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5F84BFCAEF76744844940EF /* BusinessCard.swift */; };
+		B5BF046E913E8B2543EC0C37 /* QRCustomization.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7DDC4C86CE3ED16BA284C1F /* QRCustomization.swift */; };
+		BC31A0DE6A993DF05CC6CCAB /* ClassicCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46C0342E883DFA0BD31B043B /* ClassicCardView.swift */; };
+		BDC7D945CD10DE0BD1F0AC01 /* ExecutiveCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9379EBF206CFDBAD0119CF39 /* ExecutiveCardView.swift */; };
+		BE2FB242ADB2E3123D1E9A51 /* WidgetModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 592F7176F7F1A3A10F7EAEBA /* WidgetModels.swift */; };
+		C6B4F469F08B40878EDAEA10 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC134A4C33951E70482110DA /* HomeView.swift */; };
+		CDA349D03C46BC55C870C540 /* ModernCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8832F9733CFB645311FF5832 /* ModernCardView.swift */; };
+		CED1FA85BC5D883421720AC1 /* CardExportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B70603780CA0DDD7C02B3FC5 /* CardExportService.swift */; };
+		CFAE70EE00CC2D7E0CEBAD28 /* QRCodeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E3C94B1D3EF23A7DA3A6E02 /* QRCodeView.swift */; };
+		D1094AB119D000261920D351 /* CardVersion.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFCF574DA01AB1D61D1C904E /* CardVersion.swift */; };
+		D7F4646607673CD36D466032 /* ExecutiveCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9379EBF206CFDBAD0119CF39 /* ExecutiveCardView.swift */; };
+		DD1DC287DFD5D2E1CF25B4F9 /* SocialLinksSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2BAA59190666096DEE03C98 /* SocialLinksSection.swift */; };
+		DEA72BF420732D0CDCF32341 /* ModernCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8832F9733CFB645311FF5832 /* ModernCardView.swift */; };
+		DF9D74F68858E1AE63F2B892 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5C00066C7CA9D219CB96BC84 /* SwiftUI.framework */; };
+		E0D733DBC4A292FEEA2A4A6B /* NearbyShareService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CDE5470C6D885696136D567 /* NearbyShareService.swift */; };
+		E169931708937DBB7DBFB29C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A3E2DCADBDD20D23F36C8F3 /* ContentView.swift */; };
+		E704460F67E3D869762D2DF6 /* CardEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63CCE5655EB50D54753F2421 /* CardEditorView.swift */; };
+		E98B959159A7B2579B6AA5D3 /* QRCodeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79A696D1D7080A79281BC324 /* QRCodeService.swift */; };
+		EAE255A4E85B5EF277095D32 /* TechCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D2EFAEC847CF08E693820E0 /* TechCardView.swift */; };
+		EBAF61C84B8B17B4CC4DE31A /* WatchContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06004F3E4F2BD556C5174BC7 /* WatchContentView.swift */; };
+		EC8E8FFC1214542E7DE11FBC /* CardDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FEFAE873C1D6C1066A74791 /* CardDetailView.swift */; };
+		F1B24AC55E2C86A8DF00AFAA /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E7E195D198B90FC2B74C627 /* AppTheme.swift */; };
+		F4FCC1E3C0AE8FF05BCAD128 /* PlaceholderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 674BA6EFE89014129B6D677B /* PlaceholderTests.swift */; };
+		F866810D7B9B9ACF20CFBF65 /* CardScannerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD7457AF67E38695EDA3B1F3 /* CardScannerService.swift */; };
+		FA4728B04C20957C052CA2BE /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D61C0E8F4A49B7C4EAFEC129 /* WidgetKit.framework */; };
+		FD188E8DD62F0DAD81A6588C /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5C00066C7CA9D219CB96BC84 /* SwiftUI.framework */; };
+		FE6618507D94935DE81EAB32 /* CardScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10EE33AA9BEB258AC94FBA63 /* CardScannerView.swift */; };
+		FEDA0AA991F2B333C2846C7B /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E7E195D198B90FC2B74C627 /* AppTheme.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		1335C94B04D7B52385F3A43A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 64E14E78D99CECB971F1EBE4 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6C8CE217B6C4E2F4E86B3B33;
+			remoteInfo = HeresMyCard;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		06004F3E4F2BD556C5174BC7 /* WatchContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchContentView.swift; sourceTree = "<group>"; };
+		06F6177014D428C4918FEB7B /* Info 3.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "Info 3.plist"; sourceTree = "<group>"; };
+		0DFA3ECDB1F5A85579B86D81 /* WatchComplication.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchComplication.swift; sourceTree = "<group>"; };
+		1004D1FCDBB880D5ACF8ED8C /* BasicInfoSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BasicInfoSection.swift; sourceTree = "<group>"; };
+		10EE33AA9BEB258AC94FBA63 /* CardScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardScannerView.swift; sourceTree = "<group>"; };
+		173539050A42127183EBA2D5 /* HeresMyCardActivity.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = HeresMyCardActivity.entitlements; sourceTree = "<group>"; };
+		1987A152674E9AE3BA841BB9 /* HeresMyCardWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeresMyCardWatchApp.swift; sourceTree = "<group>"; };
+		1BCF3A7187ED3E7E40B9111E /* WidgetSharedStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSharedStore.swift; sourceTree = "<group>"; };
+		2000FBE77FE1638E4D756379 /* ExportOptionsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportOptionsSheet.swift; sourceTree = "<group>"; };
+		205EB495B329D9E7DA9FDC66 /* CardShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardShortcuts.swift; sourceTree = "<group>"; };
+		20AED9F076CB5CE9A96AADAF /* CardRenderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardRenderView.swift; sourceTree = "<group>"; };
+		22EE7D368B72E5BC48CC95BA /* HeresMyCardWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HeresMyCardWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		24AF0D7545A09AE654A49735 /* HeresMyCardTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = HeresMyCardTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		253ED524EE611ABE4BF6498B /* NFCService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NFCService.swift; sourceTree = "<group>"; };
+		2730DF5D5CDE6A26FA849B9D /* HeresMyCardWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeresMyCardWidget.swift; sourceTree = "<group>"; };
+		2CA3C944FBE99D0D08C66B5B /* HeresMyCard.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = HeresMyCard.entitlements; sourceTree = "<group>"; };
+		31450380C6B85CCFB927C460 /* WatchCardStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchCardStore.swift; sourceTree = "<group>"; };
+		35B79817B1201D32276A7D7E /* CloudSyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudSyncService.swift; sourceTree = "<group>"; };
+		37CA20189D22320C6B47D14A /* SiriSuggestionsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiriSuggestionsService.swift; sourceTree = "<group>"; };
+		3FEFAE873C1D6C1066A74791 /* CardDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardDetailView.swift; sourceTree = "<group>"; };
+		4269297AAE07F52EC7479351 /* HeresMyCardClip.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = HeresMyCardClip.entitlements; sourceTree = "<group>"; };
+		441F13D519FCA87D326B218D /* ClipCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipCardView.swift; sourceTree = "<group>"; };
+		46C0342E883DFA0BD31B043B /* ClassicCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClassicCardView.swift; sourceTree = "<group>"; };
+		4785057E89AE806443F1CF67 /* TemplatePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplatePickerView.swift; sourceTree = "<group>"; };
+		4CF987BB60C312C260D31992 /* HeresMyCard.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = HeresMyCard.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4E6627412478C923AEEDBAB8 /* HeresMyCardClipApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeresMyCardClipApp.swift; sourceTree = "<group>"; };
+		51B7EA7EE0EB55B2A9253B58 /* Info 2.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "Info 2.plist"; sourceTree = "<group>"; };
+		54A011F533E6C3BA1F1534FE /* ContactsImportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactsImportView.swift; sourceTree = "<group>"; };
+		592F7176F7F1A3A10F7EAEBA /* WidgetModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetModels.swift; sourceTree = "<group>"; };
+		59C58A335BE7F647E0B050F9 /* ContactsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactsService.swift; sourceTree = "<group>"; };
+		5C00066C7CA9D219CB96BC84 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		5D2EFAEC847CF08E693820E0 /* TechCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TechCardView.swift; sourceTree = "<group>"; };
+		5F0F1A1F557B576D5658B187 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		60E4AB3BB9922D17A1DCB797 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		612C27CBA33EEDD5DF6AC770 /* Contacts.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Contacts.framework; path = System/Library/Frameworks/Contacts.framework; sourceTree = SDKROOT; };
+		63CCE5655EB50D54753F2421 /* CardEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardEditorView.swift; sourceTree = "<group>"; };
+		674BA6EFE89014129B6D677B /* PlaceholderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceholderTests.swift; sourceTree = "<group>"; };
+		69DD73DA3A09E5ABAD1F02EF /* CardStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardStore.swift; sourceTree = "<group>"; };
+		6A272840F27AE5A6736B1582 /* HeresMyCardClip.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = HeresMyCardClip.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6A3E2DCADBDD20D23F36C8F3 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		6E7E195D198B90FC2B74C627 /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
+		72CC2AF05B18DCEE804BB1AE /* WatchKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WatchKit.framework; path = System/Library/Frameworks/WatchKit.framework; sourceTree = SDKROOT; };
+		74847972FA626112C3CE3C78 /* HeresMyCardActivity.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = HeresMyCardActivity.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		7567019F4B3C2BC672B09A38 /* HeresMyCardApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeresMyCardApp.swift; sourceTree = "<group>"; };
+		775D0E8A01BF48079E357CF8 /* CustomField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomField.swift; sourceTree = "<group>"; };
+		79A696D1D7080A79281BC324 /* QRCodeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRCodeService.swift; sourceTree = "<group>"; };
+		7B0AD9C323E318C33C4C06A2 /* ReceivedCardsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceivedCardsView.swift; sourceTree = "<group>"; };
+		7B4BEC9A7E0CBB31661B8C24 /* CardTemplate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardTemplate.swift; sourceTree = "<group>"; };
+		7CDE5470C6D885696136D567 /* NearbyShareService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NearbyShareService.swift; sourceTree = "<group>"; };
+		7CF473B26F4D26745219247A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		80D85A3E637020451CC5B4E2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		8832F9733CFB645311FF5832 /* ModernCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModernCardView.swift; sourceTree = "<group>"; };
+		8A8D7B0CEDFA722F6B73FC87 /* CardFocusFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardFocusFilter.swift; sourceTree = "<group>"; };
+		8FC5DE4A00F47E4B94FB5EF0 /* LogoEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogoEditorView.swift; sourceTree = "<group>"; };
+		92F7D02F57DE2DDFFC326885 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		9379EBF206CFDBAD0119CF39 /* ExecutiveCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExecutiveCardView.swift; sourceTree = "<group>"; };
+		9629BC8C7A599E609C9FE0E5 /* CustomFieldsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomFieldsSection.swift; sourceTree = "<group>"; };
+		98B57ED2FDBFDDFE98219157 /* CardHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardHistoryView.swift; sourceTree = "<group>"; };
+		9C4BE13720EB89A05351B5E4 /* CardEditorViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardEditorViewModel.swift; sourceTree = "<group>"; };
+		9E3C94B1D3EF23A7DA3A6E02 /* QRCodeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRCodeView.swift; sourceTree = "<group>"; };
+		A2815F4DBDAD2026696150EE /* WalletService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletService.swift; sourceTree = "<group>"; };
+		A7A3A7599349256F6E87F86F /* DesignSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSection.swift; sourceTree = "<group>"; };
+		A938F559084374647C43238A /* NFCShareView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NFCShareView.swift; sourceTree = "<group>"; };
+		B29E3F8380F73A5C2E79C1C0 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		B539CB0A3605C0FD5C93CA5E /* HeresMyCardWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = HeresMyCardWidget.entitlements; sourceTree = "<group>"; };
+		B70603780CA0DDD7C02B3FC5 /* CardExportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardExportService.swift; sourceTree = "<group>"; };
+		B7555102C48B267445A9940D /* ClipCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipCard.swift; sourceTree = "<group>"; };
+		B8F434670970B82EBE9A0610 /* HeresMyCardWatch.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = HeresMyCardWatch.entitlements; sourceTree = "<group>"; };
+		BADAEC96DBBEE036F2F52742 /* NearbyShareView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NearbyShareView.swift; sourceTree = "<group>"; };
+		BE2CF002F28B9DB8F7184B75 /* WatchQRView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchQRView.swift; sourceTree = "<group>"; };
+		C2A707441EA059FB37D47E49 /* CreativeCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreativeCardView.swift; sourceTree = "<group>"; };
+		CC134A4C33951E70482110DA /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		CFCF574DA01AB1D61D1C904E /* CardVersion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardVersion.swift; sourceTree = "<group>"; };
+		D22278BEAA644EA5233FDD53 /* ReceivedCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceivedCard.swift; sourceTree = "<group>"; };
+		D2BAA59190666096DEE03C98 /* SocialLinksSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialLinksSection.swift; sourceTree = "<group>"; };
+		D57C133EDA7A3AC0587B6B68 /* QRCustomizationPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRCustomizationPanel.swift; sourceTree = "<group>"; };
+		D61C0E8F4A49B7C4EAFEC129 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		D75BBE6290B076DB91294CF7 /* ElegantCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElegantCardView.swift; sourceTree = "<group>"; };
+		D7D7B8F8192DB0E986BCE358 /* ClipRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipRootView.swift; sourceTree = "<group>"; };
+		DB216BB60B100351A64BD7E9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		DC0A02CD4BC5CDC396254D17 /* HeresMyCardWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = HeresMyCardWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		E5F84BFCAEF76744844940EF /* BusinessCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BusinessCard.swift; sourceTree = "<group>"; };
+		E636EC1389CFFBA9C690FB2A /* WalletView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletView.swift; sourceTree = "<group>"; };
+		EE6BC9810A40E3E8C585EC7C /* ActivityKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ActivityKit.framework; path = System/Library/Frameworks/ActivityKit.framework; sourceTree = SDKROOT; };
+		F7DDC4C86CE3ED16BA284C1F /* QRCustomization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRCustomization.swift; sourceTree = "<group>"; };
+		F8F61BAE4278A10F7CF53A4A /* ContactsUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ContactsUI.framework; path = System/Library/Frameworks/ContactsUI.framework; sourceTree = SDKROOT; };
+		F989274748DAC5BBC1677398 /* Info 4.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "Info 4.plist"; sourceTree = "<group>"; };
+		FC922A69B51CD0EBC74F965A /* CardActivityWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardActivityWidget.swift; sourceTree = "<group>"; };
+		FD23F36B60AF88666176C6A7 /* CardShareActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardShareActivity.swift; sourceTree = "<group>"; };
+		FD7457AF67E38695EDA3B1F3 /* CardScannerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardScannerService.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		2003984609C5A11322207285 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DF9D74F68858E1AE63F2B892 /* SwiftUI.framework in Frameworks */,
+				189135E70D5CB90CC48D29E1 /* WatchKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7530F3201715374B3CF8DBBA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2828C1C54CA6C24CA5AA4F6E /* SwiftUI.framework in Frameworks */,
+				FA4728B04C20957C052CA2BE /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		96B5F88CCD41FE90DBC7B0C7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9966C838D14D82EE6B5B5ECA /* ActivityKit.framework in Frameworks */,
+				FD188E8DD62F0DAD81A6588C /* SwiftUI.framework in Frameworks */,
+				A9B4C4FD72A2F6F0E08BEDAF /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D05FD2A11E082AD5CC2D5FE6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				734C989512A9E2D29B1B6C47 /* Contacts.framework in Frameworks */,
+				9B8C163CBF184F216C132B52 /* ContactsUI.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		04D1244D54D926C0147ECD26 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				E5F84BFCAEF76744844940EF /* BusinessCard.swift */,
+				7B4BEC9A7E0CBB31661B8C24 /* CardTemplate.swift */,
+				CFCF574DA01AB1D61D1C904E /* CardVersion.swift */,
+				775D0E8A01BF48079E357CF8 /* CustomField.swift */,
+				F7DDC4C86CE3ED16BA284C1F /* QRCustomization.swift */,
+				D22278BEAA644EA5233FDD53 /* ReceivedCard.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		0564B5BEE6D4F58617DED3FC /* HeresMyCardActivity */ = {
+			isa = PBXGroup;
+			children = (
+				FC922A69B51CD0EBC74F965A /* CardActivityWidget.swift */,
+				FD23F36B60AF88666176C6A7 /* CardShareActivity.swift */,
+				173539050A42127183EBA2D5 /* HeresMyCardActivity.entitlements */,
+				80D85A3E637020451CC5B4E2 /* Info.plist */,
+			);
+			path = HeresMyCardActivity;
+			sourceTree = "<group>";
+		};
+		0B650450A60D967E369EAF89 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				9C4BE13720EB89A05351B5E4 /* CardEditorViewModel.swift */,
+				69DD73DA3A09E5ABAD1F02EF /* CardStore.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		0D1EB21B9B1F48DF48EE7171 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				B29E3F8380F73A5C2E79C1C0 /* OnboardingView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		19F324796D064F118FD66B84 /* Wallet */ = {
+			isa = PBXGroup;
+			children = (
+				E636EC1389CFFBA9C690FB2A /* WalletView.swift */,
+			);
+			path = Wallet;
+			sourceTree = "<group>";
+		};
+		2A94716812CE155AF708910A /* Contacts */ = {
+			isa = PBXGroup;
+			children = (
+				54A011F533E6C3BA1F1534FE /* ContactsImportView.swift */,
+			);
+			path = Contacts;
+			sourceTree = "<group>";
+		};
+		2AD5BB792A71C53DFFB78741 = {
+			isa = PBXGroup;
+			children = (
+				86D796C8FDB5D280C4839B61 /* HeresMyCard */,
+				0564B5BEE6D4F58617DED3FC /* HeresMyCardActivity */,
+				7E26622C1054827D1DA17855 /* HeresMyCardClip */,
+				71BA1A0E339323FB31A94C2C /* HeresMyCardTests */,
+				A1A1C25F27C0815947149313 /* HeresMyCardWatch */,
+				78D0CEE67CD7F244EA4D5689 /* HeresMyCardWidget */,
+				4E4980819B1E4039297E6B9F /* Frameworks */,
+				B284065D22D26A2974751196 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		39DE7F8E06B0D35CE2084D24 /* NFC */ = {
+			isa = PBXGroup;
+			children = (
+				A938F559084374647C43238A /* NFCShareView.swift */,
+			);
+			path = NFC;
+			sourceTree = "<group>";
+		};
+		4631A3187488FD66418FC6A7 /* QR */ = {
+			isa = PBXGroup;
+			children = (
+				9E3C94B1D3EF23A7DA3A6E02 /* QRCodeView.swift */,
+				D57C133EDA7A3AC0587B6B68 /* QRCustomizationPanel.swift */,
+			);
+			path = QR;
+			sourceTree = "<group>";
+		};
+		4E4980819B1E4039297E6B9F /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				EE6BC9810A40E3E8C585EC7C /* ActivityKit.framework */,
+				612C27CBA33EEDD5DF6AC770 /* Contacts.framework */,
+				F8F61BAE4278A10F7CF53A4A /* ContactsUI.framework */,
+				5C00066C7CA9D219CB96BC84 /* SwiftUI.framework */,
+				72CC2AF05B18DCEE804BB1AE /* WatchKit.framework */,
+				D61C0E8F4A49B7C4EAFEC129 /* WidgetKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		645AB8EF9A1B7EEB01FB3E5B /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				3FEFAE873C1D6C1066A74791 /* CardDetailView.swift */,
+				CC134A4C33951E70482110DA /* HomeView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		71BA1A0E339323FB31A94C2C /* HeresMyCardTests */ = {
+			isa = PBXGroup;
+			children = (
+				674BA6EFE89014129B6D677B /* PlaceholderTests.swift */,
+			);
+			path = HeresMyCardTests;
+			sourceTree = "<group>";
+		};
+		756FF724D688D69A494DEA68 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				B70603780CA0DDD7C02B3FC5 /* CardExportService.swift */,
+				FD7457AF67E38695EDA3B1F3 /* CardScannerService.swift */,
+				35B79817B1201D32276A7D7E /* CloudSyncService.swift */,
+				59C58A335BE7F647E0B050F9 /* ContactsService.swift */,
+				7CDE5470C6D885696136D567 /* NearbyShareService.swift */,
+				253ED524EE611ABE4BF6498B /* NFCService.swift */,
+				79A696D1D7080A79281BC324 /* QRCodeService.swift */,
+				37CA20189D22320C6B47D14A /* SiriSuggestionsService.swift */,
+				A2815F4DBDAD2026696150EE /* WalletService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		78D0CEE67CD7F244EA4D5689 /* HeresMyCardWidget */ = {
+			isa = PBXGroup;
+			children = (
+				B539CB0A3605C0FD5C93CA5E /* HeresMyCardWidget.entitlements */,
+				2730DF5D5CDE6A26FA849B9D /* HeresMyCardWidget.swift */,
+				60E4AB3BB9922D17A1DCB797 /* Info.plist */,
+				592F7176F7F1A3A10F7EAEBA /* WidgetModels.swift */,
+				1BCF3A7187ED3E7E40B9111E /* WidgetSharedStore.swift */,
+			);
+			path = HeresMyCardWidget;
+			sourceTree = "<group>";
+		};
+		7E26622C1054827D1DA17855 /* HeresMyCardClip */ = {
+			isa = PBXGroup;
+			children = (
+				B7555102C48B267445A9940D /* ClipCard.swift */,
+				441F13D519FCA87D326B218D /* ClipCardView.swift */,
+				D7D7B8F8192DB0E986BCE358 /* ClipRootView.swift */,
+				4269297AAE07F52EC7479351 /* HeresMyCardClip.entitlements */,
+				4E6627412478C923AEEDBAB8 /* HeresMyCardClipApp.swift */,
+				92F7D02F57DE2DDFFC326885 /* Info.plist */,
+			);
+			path = HeresMyCardClip;
+			sourceTree = "<group>";
+		};
+		86D796C8FDB5D280C4839B61 /* HeresMyCard */ = {
+			isa = PBXGroup;
+			children = (
+				9695445FBA41C94271C63EE3 /* AppIntents */,
+				04D1244D54D926C0147ECD26 /* Models */,
+				756FF724D688D69A494DEA68 /* Services */,
+				0B650450A60D967E369EAF89 /* ViewModels */,
+				92CC13ED883141B41B055074 /* Views */,
+				7CF473B26F4D26745219247A /* Assets.xcassets */,
+				6A3E2DCADBDD20D23F36C8F3 /* ContentView.swift */,
+				2CA3C944FBE99D0D08C66B5B /* HeresMyCard.entitlements */,
+				7567019F4B3C2BC672B09A38 /* HeresMyCardApp.swift */,
+				51B7EA7EE0EB55B2A9253B58 /* Info 2.plist */,
+				06F6177014D428C4918FEB7B /* Info 3.plist */,
+				F989274748DAC5BBC1677398 /* Info 4.plist */,
+				5F0F1A1F557B576D5658B187 /* Info.plist */,
+			);
+			path = HeresMyCard;
+			sourceTree = "<group>";
+		};
+		8F4438CB385D44BCABEEEBEE /* Templates */ = {
+			isa = PBXGroup;
+			children = (
+				20AED9F076CB5CE9A96AADAF /* CardRenderView.swift */,
+				46C0342E883DFA0BD31B043B /* ClassicCardView.swift */,
+				C2A707441EA059FB37D47E49 /* CreativeCardView.swift */,
+				D75BBE6290B076DB91294CF7 /* ElegantCardView.swift */,
+				9379EBF206CFDBAD0119CF39 /* ExecutiveCardView.swift */,
+				8832F9733CFB645311FF5832 /* ModernCardView.swift */,
+				5D2EFAEC847CF08E693820E0 /* TechCardView.swift */,
+				4785057E89AE806443F1CF67 /* TemplatePickerView.swift */,
+			);
+			path = Templates;
+			sourceTree = "<group>";
+		};
+		92CC13ED883141B41B055074 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				2A94716812CE155AF708910A /* Contacts */,
+				EDB1BDC8A923203E7A1F146C /* Editor */,
+				E2495904F8199C0DA75D01A8 /* Export */,
+				CE708E83772001F38A7818BE /* History */,
+				645AB8EF9A1B7EEB01FB3E5B /* Home */,
+				D3A9B75ED876D706564359A1 /* Inbox */,
+				D682E546497CE0C5574D5F4D /* NearbyShare */,
+				39DE7F8E06B0D35CE2084D24 /* NFC */,
+				0D1EB21B9B1F48DF48EE7171 /* Onboarding */,
+				4631A3187488FD66418FC6A7 /* QR */,
+				D819999B7CEB1A1C1409CA8D /* Scanner */,
+				F05DE9C363D668250F7A86F9 /* Shared */,
+				8F4438CB385D44BCABEEEBEE /* Templates */,
+				19F324796D064F118FD66B84 /* Wallet */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		9695445FBA41C94271C63EE3 /* AppIntents */ = {
+			isa = PBXGroup;
+			children = (
+				8A8D7B0CEDFA722F6B73FC87 /* CardFocusFilter.swift */,
+				205EB495B329D9E7DA9FDC66 /* CardShortcuts.swift */,
+			);
+			path = AppIntents;
+			sourceTree = "<group>";
+		};
+		A1A1C25F27C0815947149313 /* HeresMyCardWatch */ = {
+			isa = PBXGroup;
+			children = (
+				B8F434670970B82EBE9A0610 /* HeresMyCardWatch.entitlements */,
+				1987A152674E9AE3BA841BB9 /* HeresMyCardWatchApp.swift */,
+				DB216BB60B100351A64BD7E9 /* Info.plist */,
+				31450380C6B85CCFB927C460 /* WatchCardStore.swift */,
+				0DFA3ECDB1F5A85579B86D81 /* WatchComplication.swift */,
+				06004F3E4F2BD556C5174BC7 /* WatchContentView.swift */,
+				BE2CF002F28B9DB8F7184B75 /* WatchQRView.swift */,
+			);
+			path = HeresMyCardWatch;
+			sourceTree = "<group>";
+		};
+		B284065D22D26A2974751196 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				4CF987BB60C312C260D31992 /* HeresMyCard.app */,
+				74847972FA626112C3CE3C78 /* HeresMyCardActivity.appex */,
+				6A272840F27AE5A6736B1582 /* HeresMyCardClip.app */,
+				24AF0D7545A09AE654A49735 /* HeresMyCardTests.xctest */,
+				22EE7D368B72E5BC48CC95BA /* HeresMyCardWatch.app */,
+				DC0A02CD4BC5CDC396254D17 /* HeresMyCardWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CE708E83772001F38A7818BE /* History */ = {
+			isa = PBXGroup;
+			children = (
+				98B57ED2FDBFDDFE98219157 /* CardHistoryView.swift */,
+			);
+			path = History;
+			sourceTree = "<group>";
+		};
+		D3A9B75ED876D706564359A1 /* Inbox */ = {
+			isa = PBXGroup;
+			children = (
+				7B0AD9C323E318C33C4C06A2 /* ReceivedCardsView.swift */,
+			);
+			path = Inbox;
+			sourceTree = "<group>";
+		};
+		D682E546497CE0C5574D5F4D /* NearbyShare */ = {
+			isa = PBXGroup;
+			children = (
+				BADAEC96DBBEE036F2F52742 /* NearbyShareView.swift */,
+			);
+			path = NearbyShare;
+			sourceTree = "<group>";
+		};
+		D819999B7CEB1A1C1409CA8D /* Scanner */ = {
+			isa = PBXGroup;
+			children = (
+				10EE33AA9BEB258AC94FBA63 /* CardScannerView.swift */,
+			);
+			path = Scanner;
+			sourceTree = "<group>";
+		};
+		E2495904F8199C0DA75D01A8 /* Export */ = {
+			isa = PBXGroup;
+			children = (
+				2000FBE77FE1638E4D756379 /* ExportOptionsSheet.swift */,
+			);
+			path = Export;
+			sourceTree = "<group>";
+		};
+		EDB1BDC8A923203E7A1F146C /* Editor */ = {
+			isa = PBXGroup;
+			children = (
+				1004D1FCDBB880D5ACF8ED8C /* BasicInfoSection.swift */,
+				63CCE5655EB50D54753F2421 /* CardEditorView.swift */,
+				9629BC8C7A599E609C9FE0E5 /* CustomFieldsSection.swift */,
+				A7A3A7599349256F6E87F86F /* DesignSection.swift */,
+				8FC5DE4A00F47E4B94FB5EF0 /* LogoEditorView.swift */,
+				D2BAA59190666096DEE03C98 /* SocialLinksSection.swift */,
+			);
+			path = Editor;
+			sourceTree = "<group>";
+		};
+		F05DE9C363D668250F7A86F9 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				6E7E195D198B90FC2B74C627 /* AppTheme.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6976D154790B6CD36B37F72F /* HeresMyCardClip */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 26F7FE7FBBB909B33D8EEC00 /* Build configuration list for PBXNativeTarget "HeresMyCardClip" */;
+			buildPhases = (
+				9C796C3585CD5204FE1A2943 /* Sources */,
+				D05FD2A11E082AD5CC2D5FE6 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HeresMyCardClip;
+			packageProductDependencies = (
+			);
+			productName = HeresMyCardClip;
+			productReference = 6A272840F27AE5A6736B1582 /* HeresMyCardClip.app */;
+			productType = "com.apple.product-type.application";
+		};
+		6C8CE217B6C4E2F4E86B3B33 /* HeresMyCard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B117CC1E9FABEC341C48195A /* Build configuration list for PBXNativeTarget "HeresMyCard" */;
+			buildPhases = (
+				FBB1301D8D08B5E7B38E005D /* Sources */,
+				2EDA745D0AC761D495870A2A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HeresMyCard;
+			packageProductDependencies = (
+			);
+			productName = HeresMyCard;
+			productReference = 4CF987BB60C312C260D31992 /* HeresMyCard.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C74C7C5030FB8EB42AB6B1DC /* HeresMyCardWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1E0FF8B44822AAF78F0805DF /* Build configuration list for PBXNativeTarget "HeresMyCardWidget" */;
+			buildPhases = (
+				4CA3D3D591829CDF7B8F4992 /* Sources */,
+				7530F3201715374B3CF8DBBA /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HeresMyCardWidget;
+			packageProductDependencies = (
+			);
+			productName = HeresMyCardWidget;
+			productReference = DC0A02CD4BC5CDC396254D17 /* HeresMyCardWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		CA1F706A4B3368C00110AF96 /* HeresMyCardActivity */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B3F60B1C70AFC0255AE71B4C /* Build configuration list for PBXNativeTarget "HeresMyCardActivity" */;
+			buildPhases = (
+				5B284CB098CC485F0E465E18 /* Sources */,
+				96B5F88CCD41FE90DBC7B0C7 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HeresMyCardActivity;
+			packageProductDependencies = (
+			);
+			productName = HeresMyCardActivity;
+			productReference = 74847972FA626112C3CE3C78 /* HeresMyCardActivity.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		D0494E320ACBF3FD9FDAD4BA /* HeresMyCardTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B553D44F06DC17209300DA70 /* Build configuration list for PBXNativeTarget "HeresMyCardTests" */;
+			buildPhases = (
+				58CF9EEBAB6E0ECDC8C06A8A /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9EDA225E59B4E00F247D14E7 /* PBXTargetDependency */,
+			);
+			name = HeresMyCardTests;
+			packageProductDependencies = (
+			);
+			productName = HeresMyCardTests;
+			productReference = 24AF0D7545A09AE654A49735 /* HeresMyCardTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		DD01AFDFFEB9AD54D362B7C3 /* HeresMyCardWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 61975C15ED0A58D8CAE570B7 /* Build configuration list for PBXNativeTarget "HeresMyCardWatch" */;
+			buildPhases = (
+				30EE99FB2550095E5DB4F927 /* Sources */,
+				2003984609C5A11322207285 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HeresMyCardWatch;
+			packageProductDependencies = (
+			);
+			productName = HeresMyCardWatch;
+			productReference = 22EE7D368B72E5BC48CC95BA /* HeresMyCardWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		64E14E78D99CECB971F1EBE4 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					6976D154790B6CD36B37F72F = {
+						DevelopmentTeam = 286LKF859M;
+					};
+					6C8CE217B6C4E2F4E86B3B33 = {
+						DevelopmentTeam = 286LKF859M;
+					};
+					C74C7C5030FB8EB42AB6B1DC = {
+						DevelopmentTeam = 286LKF859M;
+					};
+					CA1F706A4B3368C00110AF96 = {
+						DevelopmentTeam = 286LKF859M;
+					};
+					D0494E320ACBF3FD9FDAD4BA = {
+						DevelopmentTeam = 286LKF859M;
+					};
+					DD01AFDFFEB9AD54D362B7C3 = {
+						DevelopmentTeam = 286LKF859M;
+					};
+				};
+			};
+			buildConfigurationList = 54CF4070F28FA9F069AF165C /* Build configuration list for PBXProject "HeresMyCard" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 2AD5BB792A71C53DFFB78741;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B284065D22D26A2974751196 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6C8CE217B6C4E2F4E86B3B33 /* HeresMyCard */,
+				CA1F706A4B3368C00110AF96 /* HeresMyCardActivity */,
+				6976D154790B6CD36B37F72F /* HeresMyCardClip */,
+				D0494E320ACBF3FD9FDAD4BA /* HeresMyCardTests */,
+				DD01AFDFFEB9AD54D362B7C3 /* HeresMyCardWatch */,
+				C74C7C5030FB8EB42AB6B1DC /* HeresMyCardWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		2EDA745D0AC761D495870A2A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				01253DEFBB65D3715AD9F04B /* Assets.xcassets in Resources */,
+				894BAE0D6420721C12D3976B /* Info 2.plist in Resources */,
+				01B00DB8E970FF4424B683B8 /* Info 3.plist in Resources */,
+				A94C11DF4C88CDAD558E05C8 /* Info 4.plist in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		30EE99FB2550095E5DB4F927 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				27368709CE0B711F4A9BBE76 /* HeresMyCardWatchApp.swift in Sources */,
+				B1E3BACDEEC1F0DF018B0DC6 /* WatchCardStore.swift in Sources */,
+				76471FF01A4D8C3D00E4EE40 /* WatchComplication.swift in Sources */,
+				EBAF61C84B8B17B4CC4DE31A /* WatchContentView.swift in Sources */,
+				75AD1DF42267B2B58CCCC967 /* WatchQRView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4CA3D3D591829CDF7B8F4992 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F1B24AC55E2C86A8DF00AFAA /* AppTheme.swift in Sources */,
+				B384C8C0A167259F7B8DC60F /* BusinessCard.swift in Sources */,
+				3BA73C377B026EC62F399823 /* CardRenderView.swift in Sources */,
+				1F5A9FA46B6EC3CF72E5E070 /* CardTemplate.swift in Sources */,
+				BC31A0DE6A993DF05CC6CCAB /* ClassicCardView.swift in Sources */,
+				6139311DC1DA3B719A527F22 /* CreativeCardView.swift in Sources */,
+				887E37099BAC3F92F849743B /* CustomField.swift in Sources */,
+				B040D8A9540A551A356C9894 /* ElegantCardView.swift in Sources */,
+				D7F4646607673CD36D466032 /* ExecutiveCardView.swift in Sources */,
+				89B1EB69A0E7B28E13E03FB7 /* HeresMyCardWidget.swift in Sources */,
+				CDA349D03C46BC55C870C540 /* ModernCardView.swift in Sources */,
+				B5BF046E913E8B2543EC0C37 /* QRCustomization.swift in Sources */,
+				6BA15983114295B97113401C /* TechCardView.swift in Sources */,
+				BE2FB242ADB2E3123D1E9A51 /* WidgetModels.swift in Sources */,
+				89D51335BD8FCAB7E3AFE106 /* WidgetSharedStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		58CF9EEBAB6E0ECDC8C06A8A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F4FCC1E3C0AE8FF05BCAD128 /* PlaceholderTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5B284CB098CC485F0E465E18 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				025FB6CFD6DBF27033579483 /* CardActivityWidget.swift in Sources */,
+				0E749BB48233FDB5FDEDF628 /* CardShareActivity.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9C796C3585CD5204FE1A2943 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4FA72909179710A1B9E059C9 /* ClipCard.swift in Sources */,
+				111A57D41C59F62242FA8419 /* ClipCardView.swift in Sources */,
+				49F4C6A7385F40E6715F4FF9 /* ClipRootView.swift in Sources */,
+				5C1681245FC873584D7A9D5B /* HeresMyCardClipApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FBB1301D8D08B5E7B38E005D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FEDA0AA991F2B333C2846C7B /* AppTheme.swift in Sources */,
+				80BF8689AA05E509E9B85D94 /* BasicInfoSection.swift in Sources */,
+				B50068BC5B2F70D8B6962010 /* BusinessCard.swift in Sources */,
+				EC8E8FFC1214542E7DE11FBC /* CardDetailView.swift in Sources */,
+				E704460F67E3D869762D2DF6 /* CardEditorView.swift in Sources */,
+				082D4C246DA8B1D4BF52DEFB /* CardEditorViewModel.swift in Sources */,
+				CED1FA85BC5D883421720AC1 /* CardExportService.swift in Sources */,
+				354B34CE817D1DC8E6406742 /* CardFocusFilter.swift in Sources */,
+				480E4EFC9AF70E70669A161F /* CardHistoryView.swift in Sources */,
+				28B564862FF830B39DBEB507 /* CardRenderView.swift in Sources */,
+				F866810D7B9B9ACF20CFBF65 /* CardScannerService.swift in Sources */,
+				FE6618507D94935DE81EAB32 /* CardScannerView.swift in Sources */,
+				5A1D84E5E95F38B6FF3BE4D0 /* CardShortcuts.swift in Sources */,
+				1296C0916A2651C270B16E68 /* CardStore.swift in Sources */,
+				7B1AF1782E95F98576FE00A8 /* CardTemplate.swift in Sources */,
+				D1094AB119D000261920D351 /* CardVersion.swift in Sources */,
+				08A4B496DD659BC77AB5445C /* ClassicCardView.swift in Sources */,
+				7B31C74767B14FAD6671E969 /* CloudSyncService.swift in Sources */,
+				4363491C2B5B898B75F01A94 /* ContactsImportView.swift in Sources */,
+				4B0BD500ED53288C739EA4DF /* ContactsService.swift in Sources */,
+				E169931708937DBB7DBFB29C /* ContentView.swift in Sources */,
+				80F1B1E1FA3234F8755F5F72 /* CreativeCardView.swift in Sources */,
+				680630D42ACF08BC851A3AF2 /* CustomField.swift in Sources */,
+				5F163A654D49DA65A0C9822A /* CustomFieldsSection.swift in Sources */,
+				6EC128533AF4328BF24ECDBB /* DesignSection.swift in Sources */,
+				6E2F3358CE74AD41C53A55D5 /* ElegantCardView.swift in Sources */,
+				BDC7D945CD10DE0BD1F0AC01 /* ExecutiveCardView.swift in Sources */,
+				7455AC972AA51918AA68C9D6 /* ExportOptionsSheet.swift in Sources */,
+				7EC11E08C70EFAAB09C480C8 /* HeresMyCardApp.swift in Sources */,
+				C6B4F469F08B40878EDAEA10 /* HomeView.swift in Sources */,
+				763D4BB9D574B003A9D4E9B7 /* LogoEditorView.swift in Sources */,
+				DEA72BF420732D0CDCF32341 /* ModernCardView.swift in Sources */,
+				84CEFD759C713CA6CE2809FE /* NFCService.swift in Sources */,
+				52E40E3CA82B6FE676B2C81B /* NFCShareView.swift in Sources */,
+				E0D733DBC4A292FEEA2A4A6B /* NearbyShareService.swift in Sources */,
+				00698925593A9799B5D829E1 /* NearbyShareView.swift in Sources */,
+				6A46E3EB96B6207A4EEE9B96 /* OnboardingView.swift in Sources */,
+				E98B959159A7B2579B6AA5D3 /* QRCodeService.swift in Sources */,
+				CFAE70EE00CC2D7E0CEBAD28 /* QRCodeView.swift in Sources */,
+				1141354CFA2E1EC14CC6381E /* QRCustomization.swift in Sources */,
+				2CB49F915AB676AE51FFE7B9 /* QRCustomizationPanel.swift in Sources */,
+				649F7FE97F1DB784727D4695 /* ReceivedCard.swift in Sources */,
+				907A637929ADC2853F2606D0 /* ReceivedCardsView.swift in Sources */,
+				3E76B75F475CA9AF8A907344 /* SiriSuggestionsService.swift in Sources */,
+				DD1DC287DFD5D2E1CF25B4F9 /* SocialLinksSection.swift in Sources */,
+				EAE255A4E85B5EF277095D32 /* TechCardView.swift in Sources */,
+				98C116789A418FA6F1E09CB1 /* TemplatePickerView.swift in Sources */,
+				9F0A927D66C1AFA6014235BF /* WalletService.swift in Sources */,
+				7286671C2D453A42D1A67566 /* WalletView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		9EDA225E59B4E00F247D14E7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6C8CE217B6C4E2F4E86B3B33 /* HeresMyCard */;
+			targetProxy = 1335C94B04D7B52385F3A43A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0BBFA1DD6E95BAC6B0D4B676 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = HeresMyCardWatch/HeresMyCardWatch.entitlements;
+				DEVELOPMENT_TEAM = 286LKF859M;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = HeresMyCardWatch/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.heresmycard.app.watchkitapp;
+				PRODUCT_NAME = HeresMyCardWatch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		117A488557BE45F69B04B56C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = HeresMyCard/HeresMyCard.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 286LKF859M;
+				INFOPLIST_FILE = HeresMyCard/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.heresmycard.app;
+				PRODUCT_NAME = HeresMyCard;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		29C91D79FE8D21CFB6797169 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = HeresMyCardWidget/HeresMyCardWidget.entitlements;
+				DEVELOPMENT_TEAM = 286LKF859M;
+				INFOPLIST_FILE = HeresMyCardWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.heresmycard.app.widget;
+				PRODUCT_NAME = HeresMyCardWidget;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		32543FCB1F90DA18D08D7868 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = HeresMyCard/HeresMyCard.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 286LKF859M;
+				INFOPLIST_FILE = HeresMyCard/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.heresmycard.app;
+				PRODUCT_NAME = HeresMyCard;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		334CC11F80273D54655B4E1D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = HeresMyCardClip/HeresMyCardClip.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = 286LKF859M;
+				INFOPLIST_FILE = HeresMyCardClip/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.heresmycard.app.clip;
+				PRODUCT_NAME = HeresMyCardClip;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		4215FF501FBAA3C5A1782ED7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = HeresMyCardWidget/HeresMyCardWidget.entitlements;
+				DEVELOPMENT_TEAM = 286LKF859M;
+				INFOPLIST_FILE = HeresMyCardWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.heresmycard.app.widget;
+				PRODUCT_NAME = HeresMyCardWidget;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		4A9098D09B1668B50CC93CAE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = HeresMyCardActivity/HeresMyCardActivity.entitlements;
+				DEVELOPMENT_TEAM = 286LKF859M;
+				INFOPLIST_FILE = HeresMyCardActivity/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.heresmycard.app.activity;
+				PRODUCT_NAME = HeresMyCardActivity;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		57D53727D38484C7AD2E602B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.heresmycard.HeresMyCardTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HeresMyCard.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/HeresMyCard";
+			};
+			name = Debug;
+		};
+		5D57675894B81F033AED26BE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = HeresMyCardActivity/HeresMyCardActivity.entitlements;
+				DEVELOPMENT_TEAM = 286LKF859M;
+				INFOPLIST_FILE = HeresMyCardActivity/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.heresmycard.app.activity;
+				PRODUCT_NAME = HeresMyCardActivity;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		7E2E8E66615E73B22619EA52 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = HeresMyCardWatch/HeresMyCardWatch.entitlements;
+				DEVELOPMENT_TEAM = 286LKF859M;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = HeresMyCardWatch/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.heresmycard.app.watchkitapp;
+				PRODUCT_NAME = HeresMyCardWatch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		90B773C210A1BCB268ED54F6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = HeresMyCardClip/HeresMyCardClip.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = 286LKF859M;
+				INFOPLIST_FILE = HeresMyCardClip/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.heresmycard.app.clip;
+				PRODUCT_NAME = HeresMyCardClip;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		9EAD6374EE05ED0C7C2D5365 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 286LKF859M;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		B06837CB499F312AF1B2DE0B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 286LKF859M;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		FE3CE1E0813DA54C1D8D88FD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.heresmycard.HeresMyCardTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HeresMyCard.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/HeresMyCard";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1E0FF8B44822AAF78F0805DF /* Build configuration list for PBXNativeTarget "HeresMyCardWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				29C91D79FE8D21CFB6797169 /* Debug */,
+				4215FF501FBAA3C5A1782ED7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		26F7FE7FBBB909B33D8EEC00 /* Build configuration list for PBXNativeTarget "HeresMyCardClip" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				90B773C210A1BCB268ED54F6 /* Debug */,
+				334CC11F80273D54655B4E1D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		54CF4070F28FA9F069AF165C /* Build configuration list for PBXProject "HeresMyCard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9EAD6374EE05ED0C7C2D5365 /* Debug */,
+				B06837CB499F312AF1B2DE0B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		61975C15ED0A58D8CAE570B7 /* Build configuration list for PBXNativeTarget "HeresMyCardWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7E2E8E66615E73B22619EA52 /* Debug */,
+				0BBFA1DD6E95BAC6B0D4B676 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B117CC1E9FABEC341C48195A /* Build configuration list for PBXNativeTarget "HeresMyCard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				117A488557BE45F69B04B56C /* Debug */,
+				32543FCB1F90DA18D08D7868 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B3F60B1C70AFC0255AE71B4C /* Build configuration list for PBXNativeTarget "HeresMyCardActivity" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5D57675894B81F033AED26BE /* Debug */,
+				4A9098D09B1668B50CC93CAE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B553D44F06DC17209300DA70 /* Build configuration list for PBXNativeTarget "HeresMyCardTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				57D53727D38484C7AD2E602B /* Debug */,
+				FE3CE1E0813DA54C1D8D88FD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 64E14E78D99CECB971F1EBE4 /* Project object */;
+}

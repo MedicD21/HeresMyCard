@@ -38,7 +38,7 @@ struct CardHistoryView: View {
                 }
                 Button("Cancel", role: .cancel) {}
             } message: { v in
-                Text("This will overwrite your current "\(card.displayName)" with the version from \(v.autoLabel). Your current version will be saved first.")
+                Text("This will overwrite your current \"\(card.displayName)\" with the version from \(v.autoLabel). Your current version will be saved first.")
             }
             .sheet(isPresented: $showLabelEditor) {
                 labelEditorSheet

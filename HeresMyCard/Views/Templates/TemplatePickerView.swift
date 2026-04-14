@@ -40,7 +40,6 @@ struct TemplatePickerView: View {
         return Button {
             withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
                 selectedTemplate = template
-                if accentColorHex == CardTemplate.allCases.first { accentColorHex = template.defaultAccentHex }
                 accentColorHex = template.defaultAccentHex
             }
         } label: {

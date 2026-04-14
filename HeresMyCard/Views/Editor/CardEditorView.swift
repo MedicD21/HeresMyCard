@@ -61,13 +61,14 @@ struct CardEditorView: View {
             .sheet(isPresented: $showLogoEditor) {
                 LogoEditorView(viewModel: viewModel)
             }
-            .sheet(isPresented: $showPreview) {
+            .fullScreenCover(isPresented: $showPreview) {
                 CardPreviewSheet(card: viewModel.card)
             }
             .onChange(of: viewModel.selectedPhotoItem) { _, _ in
                 Task { await viewModel.loadSelectedPhoto() }
             }
         }
+        .ignoresSafeArea(.keyboard, edges: .bottom)
     }
 
     // MARK: - Live Preview

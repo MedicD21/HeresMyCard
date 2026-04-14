@@ -164,7 +164,7 @@ final class ContactsService: NSObject {
         }
 
         for profile in contact.socialProfiles {
-            let service = profile.value.service?.lowercased() ?? ""
+            let service = profile.value.service.lowercased()
             let username = profile.value.username
             switch true {
             case service.contains("linkedin"):  card.linkedIn  = username

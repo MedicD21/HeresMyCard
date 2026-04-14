@@ -57,7 +57,7 @@ struct CardDetailView: View {
             .navigationTitle(card.displayName)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbarContent }
-            .sheet(isPresented: $showEditor) {
+            .fullScreenCover(isPresented: $showEditor) {
                 CardEditorView(viewModel: CardEditorViewModel(card: card))
             }
             .sheet(isPresented: $showNFC) {
@@ -91,7 +91,7 @@ struct CardDetailView: View {
                 }
                 Button("Cancel", role: .cancel) {}
             } message: {
-                Text(""\(card.displayName)" will be permanently deleted.")
+                Text("\"\(card.displayName)\" will be permanently deleted.")
             }
         }
     }

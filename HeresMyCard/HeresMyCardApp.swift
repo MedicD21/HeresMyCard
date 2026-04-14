@@ -12,12 +12,14 @@ struct HeresMyCardApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
-                .environment(cardStore)
-                .fullScreenCover(isPresented: .constant(!hasCompletedOnboarding)) {
+            Group {
+                if hasCompletedOnboarding {
+                    ContentView()
+                } else {
                     OnboardingView()
-                        .environment(cardStore)
                 }
+            }
+            .environment(cardStore)
         }
     }
 }

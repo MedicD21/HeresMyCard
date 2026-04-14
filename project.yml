@@ -19,14 +19,13 @@ settings:
     IPHONEOS_DEPLOYMENT_TARGET: "17.0"
     TARGETED_DEVICE_FAMILY: "1"
     ENABLE_PREVIEWS: YES
-    DEVELOPMENT_TEAM: ""   # ← Set your Team ID in all targets below
+    DEVELOPMENT_TEAM: "286LKF859M"
 
 # ─────────────────────────────────────────────────────────────
 # SHARED SOURCE LISTS
 # ─────────────────────────────────────────────────────────────
 
 targets:
-
   # ────────────────────────────────────────────
   # Main iOS App
   # ────────────────────────────────────────────
@@ -47,7 +46,7 @@ targets:
         SWIFT_VERSION: "5.9"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
-        DEVELOPMENT_TEAM: ""
+        DEVELOPMENT_TEAM: "286LKF859M"
       configs:
         Debug:
           DEBUG_INFORMATION_FORMAT: dwarf
@@ -122,7 +121,7 @@ targets:
         INFOPLIST_FILE: HeresMyCardWidget/Info.plist
         CODE_SIGN_ENTITLEMENTS: HeresMyCardWidget/HeresMyCardWidget.entitlements
         SWIFT_VERSION: "5.9"
-        DEVELOPMENT_TEAM: ""
+        DEVELOPMENT_TEAM: "286LKF859M"
         LD_RUNPATH_SEARCH_PATHS:
           - "$(inherited)"
           - "@executable_path/Frameworks"
@@ -158,7 +157,7 @@ targets:
         INFOPLIST_FILE: HeresMyCardActivity/Info.plist
         CODE_SIGN_ENTITLEMENTS: HeresMyCardActivity/HeresMyCardActivity.entitlements
         SWIFT_VERSION: "5.9"
-        DEVELOPMENT_TEAM: ""
+        DEVELOPMENT_TEAM: "286LKF859M"
         LD_RUNPATH_SEARCH_PATHS:
           - "$(inherited)"
           - "@executable_path/Frameworks"
@@ -192,7 +191,7 @@ targets:
         INFOPLIST_FILE: HeresMyCardWatch/Info.plist
         CODE_SIGN_ENTITLEMENTS: HeresMyCardWatch/HeresMyCardWatch.entitlements
         SWIFT_VERSION: "5.9"
-        DEVELOPMENT_TEAM: ""
+        DEVELOPMENT_TEAM: "286LKF859M"
         TARGETED_DEVICE_FAMILY: "4"
         WATCHOS_DEPLOYMENT_TARGET: "10.0"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -233,7 +232,7 @@ targets:
         INFOPLIST_FILE: HeresMyCardClip/Info.plist
         CODE_SIGN_ENTITLEMENTS: HeresMyCardClip/HeresMyCardClip.entitlements
         SWIFT_VERSION: "5.9"
-        DEVELOPMENT_TEAM: ""
+        DEVELOPMENT_TEAM: "286LKF859M"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
       configs:
         Debug:
@@ -282,10 +281,10 @@ schemes:
   HeresMyCard:
     build:
       targets:
-        HeresMyCard:         all
-        HeresMyCardWidget:   all
+        HeresMyCard: all
+        HeresMyCardWidget: all
         HeresMyCardActivity: all
-        HeresMyCardClip:     all
+        HeresMyCardClip: all
     run:
       config: Debug
     profile:
